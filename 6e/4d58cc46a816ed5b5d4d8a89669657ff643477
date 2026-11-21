@@ -1,0 +1,19 @@
+plugins/yisolib/.claude-plugin/plugin.json
+  s_07f6248fcef2f6::t_0b4593428512a5 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "6e4d58cc46a816ed5b5d4d8a89669657ff643477",
+  "prompts": {},
+  "sessions": {
+    "s_07f6248fcef2f6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f9f4-99ff-7091-b4aa-3873c9158ea2",
+        "model": "deepseek-v4.1-flash[1M]"
+      },
+      "human_author": "li.pp <li.pp@trip.com>"
+    }
+  }
+}
