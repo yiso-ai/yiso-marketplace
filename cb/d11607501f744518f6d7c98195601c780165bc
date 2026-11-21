@@ -1,0 +1,25 @@
+plugins/yisolib/skills/library/README.md
+  s_07f6248fcef2f6::t_173af1c6edfaf2 34
+README.md
+  s_07f6248fcef2f6::t_173af1c6edfaf2 27
+docs/index.html
+  s_07f6248fcef2f6::t_6eb9a61017eff4 47
+plugins/yisolib/.claude-plugin/plugin.json
+  s_07f6248fcef2f6::t_6eb9a61017eff4 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "cbd11607501f744518f6d7c98195601c780165bc",
+  "prompts": {},
+  "sessions": {
+    "s_07f6248fcef2f6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f9f4-99ff-7091-b4aa-3873c9158ea2",
+        "model": "deepseek-v4.1-flash[1M]"
+      },
+      "human_author": "li.pp <li.pp@trip.com>"
+    }
+  }
+}
