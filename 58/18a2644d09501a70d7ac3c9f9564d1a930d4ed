@@ -1,0 +1,19 @@
+site/index.html
+  s_07f6248fcef2f6::t_777dc86731969c 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "5818a2644d09501a70d7ac3c9f9564d1a930d4ed",
+  "prompts": {},
+  "sessions": {
+    "s_07f6248fcef2f6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f9f4-99ff-7091-b4aa-3873c9158ea2",
+        "model": "deepseek-v4.1-flash[1M]"
+      },
+      "human_author": "li.pp <li.pp@trip.com>"
+    }
+  }
+}
