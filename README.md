@@ -61,6 +61,59 @@ claude plugin install yisolib@yiso-marketplace
 
 `.claude-plugin/marketplace.json` 只是仓库内的插件索引，不是插件市场网站，也不需要账号或后端服务。
 
+## 远程 MCP（可选）
+
+插件安装和远程 MCP 是两条独立通道：插件提供本地的 `library` Skill；远程 MCP 提供带账号登录的在线工具入口。当前阶段远程 MCP 只提供 `whoami`，用于确认 OAuth 登录身份，不读取资料或写数据库。
+
+服务地址是 `https://mcp.yiso.asia/mcp`，首次连接会打开 Logto 登录页。三个客户端都使用同一套 OAuth 2.1 + PKCE 流程。
+
+### Claude Code
+
+```bash
+claude mcp add --transport http yiso-remote https://mcp.yiso.asia/mcp
+claude mcp login yiso-remote
+```
+
+登录后在 Claude Code 中打开 `/mcp`，或让 Claude 调用 `yiso-remote` 的 `whoami`。
+
+### Cursor
+
+```bash
+cursor --add-mcp '{"name":"yiso-remote","url":"https://mcp.yiso.asia/mcp"}'
+cursor-agent mcp enable yiso-remote
+cursor-agent mcp login yiso-remote
+```
+
+`enable` 是首次审批，`login` 会打开浏览器完成 OAuth；也可以在 Cursor 的 MCP 设置里点 `Login` 代替这两条命令。用 `cursor-agent mcp list` 检查状态：`requires_authentication` 表示尚未登录，`ready` 才是连接成功；`cursor-agent mcp list-tools yiso-remote` 能看到 `whoami` 即工具已加载。也可以直接在 `~/.cursor/mcp.json` 中加入：
+
+```json
+{
+  "mcpServers": {
+    "yiso-remote": {
+      "url": "https://mcp.yiso.asia/mcp",
+      "type": "streamable-http"
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
+codex mcp login yiso-remote
+```
+
+### 认证兼容说明
+
+`mcp.yiso.asia` 在 Logto 前提供轻量 OAuth 兼容层：补齐动态客户端注册端点、常见 loopback 回调和 `openid offline_access` scope，再把授权与令牌请求代理给 Logto。客户端元数据地址由注册接口按回调地址动态生成（形如 `https://mcp.yiso.asia/oauth/client-metadata/<payload>`），另保留固定的 `https://mcp.yiso.asia/oauth/client-metadata.json` 供 Cursor 等客户端兼容使用；两者都是公开信息，不是密钥。令牌由客户端保存，服务端不落库、不写日志。
+
+如果 Claude Code 的授权请求没有携带 scope，可在 `~/.claude.json` 的 `yiso-remote` 条目中加入：
+
+```json
+"oauth": {"scopes": "openid offline_access"}
+```
+
 ## 调用
 
 ```text

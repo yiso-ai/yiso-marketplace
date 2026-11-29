@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Library 可按 Claude Code 插件安装，也可作为 Cursor、Codex 或其他兼容 Skills 的 Agent 技能安装：读取本地投研资料，拆分研究事项，保留出处与证据，并归档到 Library。"
+      content="Library 可按 Claude Code 插件安装，也可作为 Cursor、Codex 或其他兼容 Skills 的 Agent 技能安装；另提供 Claude Code、Cursor、Codex 可用的远程 MCP 账号认证入口。"
     />
     <meta
       name="plugin-standard"
@@ -13,7 +13,7 @@
     />
     <title>Library · 多 Agent 安装</title>
     <link rel="canonical" href="https://yiso.asia/" />
-    <link rel="stylesheet" href="./style.css?v=20261122-agents-4" />
+    <link rel="stylesheet" href="./style.css?v=20261129-mcp-1" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -33,6 +33,7 @@
           </span>
         </a>
         <nav aria-label="站点导航">
+          <a class="header-link" href="#remote-mcp">远程 MCP</a>
           <a class="header-link" data-repo-link href="https://github.com/yiso-ai/yiso-marketplace" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </nav>
       </div>
@@ -295,12 +296,71 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
           </section>
         </aside>
 
+        <section class="doc-section remote-mcp-section" id="remote-mcp" aria-labelledby="remote-mcp-heading">
+          <h2 id="remote-mcp-heading">远程 MCP（可选）</h2>
+          <p class="readme-lead">
+            安装 Library 插件不会自动连接远程 MCP。插件提供本地 Skill；远程 MCP 是另一条账号认证通道，当前只提供 <code>whoami</code>，用于确认登录身份，不读取资料或写数据库。
+          </p>
+
+          <div class="mcp-client-grid">
+            <article class="mcp-client">
+              <h3>Claude Code</h3>
+              <div class="command command-light">
+                <code data-command="mcp-claude">claude mcp add --transport http yiso-remote https://mcp.yiso.asia/mcp
+claude mcp login yiso-remote</code>
+                <button type="button" class="copy-button" data-copy aria-label="复制 Claude Code 远程 MCP 命令">复制</button>
+              </div>
+              <p class="small-note">登录后打开 <code>/mcp</code> 查看状态，或让 Claude 调用 <code>yiso-remote</code> 的 <code>whoami</code>。</p>
+            </article>
+
+            <article class="mcp-client">
+              <h3>Cursor</h3>
+              <div class="command command-light">
+                <code data-command="mcp-cursor">cursor --add-mcp '{"name":"yiso-remote","url":"https://mcp.yiso.asia/mcp"}'
+cursor-agent mcp enable yiso-remote
+cursor-agent mcp login yiso-remote</code>
+                <button type="button" class="copy-button" data-copy aria-label="复制 Cursor 远程 MCP 命令">复制</button>
+              </div>
+              <p class="small-note"><code>enable</code> 是首次审批，<code>login</code> 会打开浏览器完成 OAuth。之后用 <code>cursor-agent mcp list</code> 检查状态：<code>requires_authentication</code> 表示还没登录，<code>ready</code> 才是连接成功；再用 <code>cursor-agent mcp list-tools yiso-remote</code> 确认能看到 <code>whoami</code>。</p>
+            </article>
+
+            <article class="mcp-client">
+              <h3>Codex</h3>
+              <div class="command command-light">
+                <code data-command="mcp-codex">codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
+codex mcp login yiso-remote</code>
+                <button type="button" class="copy-button" data-copy aria-label="复制 Codex 远程 MCP 命令">复制</button>
+              </div>
+              <p class="small-note">登录后在会话中让 Codex 调用 <code>yiso-remote</code> 的 <code>whoami</code>。</p>
+            </article>
+          </div>
+
+          <h3>认证兼容说明</h3>
+          <p>
+            <code>mcp.yiso.asia</code> 在 Logto 前提供轻量 OAuth 兼容层：补齐动态客户端注册端点、常见 loopback 回调和 <code>openid offline_access</code> scope，再把授权与令牌请求代理给 Logto。客户端元数据地址由注册接口按回调地址动态生成（形如 <code>https://mcp.yiso.asia/oauth/client-metadata/&lt;payload&gt;</code>），另保留固定的 <code>https://mcp.yiso.asia/oauth/client-metadata.json</code> 供 Cursor 等客户端兼容使用；两者都是公开信息，不是密钥。
+          </p>
+          <ul class="plain-list">
+            <li>三个客户端都使用 OAuth 2.1 + PKCE，登录账号由 Logto 管理。</li>
+            <li>令牌由客户端保存；远程 MCP 服务不落库、不写日志。</li>
+            <li>当前阶段只暴露 <code>whoami</code>，不提供资料读取或写入工具。</li>
+          </ul>
+          <p class="small-note">Claude Code 若提示缺少 scope，可在 <code>~/.claude.json</code> 的 <code>yiso-remote</code> 条目中加入 <code>"oauth": {"scopes": "openid offline_access"}</code>。</p>
+        </section>
+
         <section class="doc-section faq-section" id="faq" aria-labelledby="faq-heading">
           <h2 id="faq-heading">常见问题</h2>
           <div class="faq-list">
             <details>
               <summary>如何确认安装成功？</summary>
                 <p>Claude Code 输入 <code>/yisolib:library</code>；Cursor 输入 <code>/library</code>；Codex 输入 <code>$library</code>；其他 Agent 使用它注册的技能名。能进入读取和审阅流程即表示加载成功。</p>
+            </details>
+            <details>
+              <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
+              <p>两者独立。插件安装提供本地 <code>library</code> Skill；远程 MCP 提供带账号登录的在线工具入口。当前远程 MCP 只用于验证 <code>whoami</code> 身份，不读取资料，也不替代插件。</p>
+            </details>
+            <details>
+              <summary>远程 MCP 登录失败怎么办？</summary>
+              <p>先确认 <code>https://mcp.yiso.asia/healthz</code> 返回正常，再重新执行对应客户端的 <code>login</code> 命令。Claude Code 的 <code>mcp list</code> 健康检查在部分本地环境会误报失败，以会话内 <code>/mcp</code> 状态或实际 <code>whoami</code> 调用为准。</p>
             </details>
             <details>
               <summary>会自动读取我的邮箱吗？</summary>
@@ -347,6 +407,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261122-agents-4" defer></script>
+    <script src="./app.js?v=20261130-mcp-2" defer></script>
   </body>
 </html>

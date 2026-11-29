@@ -158,6 +158,12 @@ pre {
   color: var(--accent);
 }
 
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .plugin-page {
   padding-block: 2.5rem 4.5rem;
 }
@@ -599,6 +605,42 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.remote-mcp-section {
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.mcp-client-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mcp-client {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.mcp-client h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+}
+
+.mcp-client .command code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mcp-client .small-note {
+  margin: 0.55rem 0 0 !important;
+}
+
 .faq-section {
   grid-column: 1 / -1;
   margin-top: 3rem;
@@ -786,6 +828,15 @@ summary:focus-visible {
   .faq-section {
     margin-top: 2rem;
     padding-top: 1.5rem;
+  }
+
+  .remote-mcp-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  .mcp-client-grid {
+    grid-template-columns: 1fr;
   }
 }
 
