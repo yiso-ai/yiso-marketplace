@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gbrain": {
+      "type": "http",
+      "url": "https://mcp.yiso.asia/mcp"
+    }
+  }
+}

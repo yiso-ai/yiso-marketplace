@@ -299,18 +299,18 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
         <section class="doc-section remote-mcp-section" id="remote-mcp" aria-labelledby="remote-mcp-heading">
           <h2 id="remote-mcp-heading">远程 MCP（可选）</h2>
           <p class="readme-lead">
-            安装 Library 插件不会自动连接远程 MCP。插件提供本地 Skill；远程 MCP 是另一条账号认证通道，当前只提供 <code>whoami</code>，用于确认登录身份，不读取资料或写数据库。
+            Library 插件 0.2.0 已包含 GBrain MCP 配置。更新并重载插件后，在 <code>/mcp</code> 中选择 <code>plugin:yisolib:gbrain</code> 完成 OAuth 登录。服务端部署身份绑定后，可使用账号已有的私人库、团队库和公共库权限；此前线上入口仍只提供身份检查。本地资料不会因安装或登录自动上传。
           </p>
 
           <div class="mcp-client-grid">
             <article class="mcp-client">
               <h3>Claude Code</h3>
               <div class="command command-light">
-                <code data-command="mcp-claude">claude mcp add --transport http yiso-remote https://mcp.yiso.asia/mcp
-claude mcp login yiso-remote</code>
+                <code data-command="mcp-claude">/reload-plugins
+/mcp</code>
                 <button type="button" class="copy-button" data-copy aria-label="复制 Claude Code 远程 MCP 命令">复制</button>
               </div>
-              <p class="small-note">登录后打开 <code>/mcp</code> 查看状态，或让 Claude 调用 <code>yiso-remote</code> 的 <code>whoami</code>。</p>
+              <p class="small-note">在 <code>/mcp</code> 中为 <code>plugin:yisolib:gbrain</code> 登录，再调用其 <code>whoami</code> 核对身份与可用库。</p>
             </article>
 
             <article class="mcp-client">
@@ -342,9 +342,9 @@ codex mcp login yiso-remote</code>
           <ul class="plain-list">
             <li>三个客户端都使用 OAuth 2.1 + PKCE，登录账号由 Logto 管理。</li>
             <li>令牌由客户端保存；远程 MCP 服务不落库、不写日志。</li>
-            <li>当前阶段只暴露 <code>whoami</code>，不提供资料读取或写入工具。</li>
+            <li>GBrain 工具需服务端启用身份绑定；未绑定账号不会自动获得资料权限。</li>
           </ul>
-          <p class="small-note">Claude Code 若提示缺少 scope，可在 <code>~/.claude.json</code> 的 <code>yiso-remote</code> 条目中加入 <code>"oauth": {"scopes": "openid offline_access"}</code>。</p>
+          <p class="small-note">旧手动连接若提示缺少 scope，可在 <code>~/.claude.json</code> 的 <code>yiso-remote</code> 条目中加入 <code>"oauth": {"scopes": "openid offline_access"}</code>。</p>
         </section>
 
         <section class="doc-section faq-section" id="faq" aria-labelledby="faq-heading">
@@ -356,7 +356,7 @@ codex mcp login yiso-remote</code>
             </details>
             <details>
               <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
-              <p>两者独立。插件安装提供本地 <code>library</code> Skill；远程 MCP 提供带账号登录的在线工具入口。当前远程 MCP 只用于验证 <code>whoami</code> 身份，不读取资料，也不替代插件。</p>
+              <p>插件 0.2.0 同时包含本地 <code>library</code> Skill 和 GBrain MCP 配置。远程能力需要 OAuth 登录与服务端身份绑定，本地归档流程继续保留。只复制 Skill 的其他客户端安装方式仍需另配 MCP。</p>
             </details>
             <details>
               <summary>远程 MCP 登录失败怎么办？</summary>
@@ -407,6 +407,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261130-mcp-2" defer></script>
+    <script src="./app.js?v=20261130-gbrain-1" defer></script>
   </body>
 </html>
