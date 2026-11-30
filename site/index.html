@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Library 可按 Claude Code 插件安装，也可作为 Cursor、Codex 或其他兼容 Skills 的 Agent 技能安装；另提供 Claude Code、Cursor、Codex 可用的远程 MCP 账号认证入口。"
+      content="Claude Code、Codex、Cursor 与其他 Agent 的 Library 安装和 GBrain MCP 接入指引。分别安装技能、连接账号并核对知识库权限。"
     />
     <meta
       name="plugin-standard"
-      content="Claude Code plugin standard; non-Claude agents must adapt directory layout, manifests, and invocation"
+      content="Claude Code and Codex plugin manifests; open SKILL.md; OAuth-protected Streamable HTTP MCP"
     />
     <title>Library · 多 Agent 安装</title>
     <link rel="canonical" href="https://yiso.asia/" />
@@ -44,7 +44,7 @@
         <div class="plugin-identity">
           <p class="plugin-meta">
             <span>PLUGIN <b>/</b> YISOLIB</span>
-            <span class="version">v0.1.0</span>
+            <span class="version">v0.2.1</span>
           </p>
           <h1>Library</h1>
           <p class="plugin-summary">
@@ -57,11 +57,11 @@
             </div>
             <div>
               <dt>组件</dt>
-              <dd><a href="#components-heading">90 个文件 · 1 个技能 · 14 份参考 <span>↓</span></a></dd>
+              <dd><a href="#components-heading">1 个技能 · 1 个 MCP · 14 份参考 <span>↓</span></a></dd>
             </div>
             <div>
               <dt>更新</dt>
-              <dd><time datetime="2026-11-22">2026/11/22</time></dd>
+              <dd><time datetime="2026-11-30">2026/11/30</time></dd>
             </div>
           </dl>
 
@@ -79,7 +79,7 @@
             <span class="terminal-icon" aria-hidden="true">&gt;_</span>
             <h2 id="install-heading">安装</h2>
           </div>
-          <p class="install-note">选择你使用的 Agent。Claude Code 使用原生插件；Cursor、Codex 与其他支持 Skills 的 Agent 使用同一份开放 Skill。</p>
+          <p class="install-note">选择你使用的 Agent。Claude Code、Codex 可安装完整插件；Cursor 与其他 Agent 分别安装技能、连接 GBrain。</p>
 
           <div class="agent-tabs" role="tablist" aria-label="选择安装目标">
             <button type="button" class="agent-tab is-active" id="tab-claude" role="tab" aria-selected="true" aria-controls="panel-claude" data-agent-tab="claude">Claude Code</button>
@@ -134,23 +134,23 @@ cp -R "$tmp/plugins/yisolib/skills/library" ~/.cursor/skills/</code>
           </div>
 
           <div class="agent-panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" data-agent-panel="codex" hidden>
-            <p class="agent-note">Codex 使用开放 Skill 目录。推荐让内置 <code>$skill-installer</code> 从本仓库安装。</p>
+            <p class="agent-note">推荐安装完整 Codex 插件，包含 <code>library</code> 技能与 GBrain MCP。请使用支持 <code>codex plugin</code> 和 OAuth CIMD 的当前客户端。</p>
             <ol class="install-steps">
               <li>
-                <h3><span>01</span>让 Codex 安装</h3>
-                <div class="command">
-                  <code data-command="install-codex">$skill-installer 从 https://github.com/yiso-ai/yiso-marketplace/tree/main/plugins/yisolib/skills/library 安装 library</code>
-                  <button type="button" class="copy-button" data-copy aria-label="复制 Codex 安装提示">复制</button>
-                </div>
+                <h3><span>01</span>安装完整插件</h3>
+                <div class="command"><code data-command="install-codex-plugin">codex plugin marketplace add yiso-ai/yiso-marketplace
+codex plugin add yisolib@yiso-marketplace</code><button type="button" class="copy-button" data-copy aria-label="复制 Codex 插件安装命令">复制</button></div>
               </li>
               <li>
-                <h3><span>02</span>在 Codex 中调用</h3>
-                <div class="command">
-                  <code data-command="prompt-codex">$library 试读我指定的资料目录，先给我看拟归档清单，不要写库。</code>
-                  <button type="button" class="copy-button" data-copy aria-label="复制 Codex 调用命令">复制</button>
-                </div>
+                <h3><span>02</span>重新打开会话并使用</h3>
+                <div class="command"><code>$yisolib:library 试读我指定的资料目录，先给我看拟归档清单，不要写库。</code><button type="button" class="copy-button" data-copy>复制</button></div>
+                <p class="install-hint">在插件的 MCP 连接入口登录 GBrain。若仅需本地归档，可选择下方的独立技能安装。</p>
               </li>
             </ol>
+            <details class="manual-fallback"><summary>仅安装本地技能（不含 MCP）</summary>
+              <div class="command"><code data-command="install-codex">$skill-installer 从 https://github.com/yiso-ai/yiso-marketplace/tree/main/plugins/yisolib/skills/library 安装 library</code><button type="button" class="copy-button" data-copy>复制</button></div>
+              <p class="install-hint">重启后用 <code>$library</code> 调用。已有独立技能无需重装；连接云端请继续看 <a href="#mcp-codex">Codex MCP 配置</a>。</p>
+            </details>
             <details class="manual-fallback">
               <summary>手动安装到 <code>~/.codex/skills</code></summary>
               <div class="command">
@@ -204,7 +204,7 @@ cp -R "$tmp/plugins/yisolib/skills/library" "$SKILLS_DIR/"</code>
             </p>
 
             <h3>调用方式</h3>
-            <p>把资料路径和本轮任务交给 <code>library</code>。下面以 Claude Code 的 <code>/yisolib:library</code> 为例；Cursor 使用 <code>/library</code>，Codex 使用 <code>$library</code>，其他 Agent 使用它注册的技能名。</p>
+            <p>把资料路径和本轮任务交给 <code>library</code>。下面以 Claude Code 的 <code>/yisolib:library</code> 为例；Cursor 使用 <code>/library</code>，Codex 完整插件使用 <code>$yisolib:library</code>（独立技能为 <code>$library</code>），其他 Agent 使用它注册的技能名。</p>
 
             <div class="example-block">
               <span>试读</span>
@@ -260,12 +260,12 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
             <p>这个插件没有内置 API Key 或必填服务配置。目标 Library 路径、资料来源和写入范围由你的本地环境与本轮任务确定。</p>
 
             <h3>兼容性说明</h3>
-            <p>本仓库以 Claude Code 插件标准组织：市场清单位于 <code>.claude-plugin/marketplace.json</code>，插件清单位于 <code>plugins/yisolib/.claude-plugin/plugin.json</code>，技能入口位于 <code>plugins/yisolib/skills/library/SKILL.md</code>。<br />Claude Code 可直接使用插件命令；Cursor、Codex 与其他支持 Skills 的 Agent 将同一份 Skill 复制到各自用户目录加载。不支持 Skills 的 Agent 需将入口转换为自身规则或系统提示，并按自身标准调整工具、权限和调用命令。</p>
+            <p>Claude Code 与 Codex 分别提供各自的插件及市场清单，共用 <code>skills/library</code> 和 GBrain MCP 地址。Cursor 与其他 Agent 可按自身标准加载技能、连接远程 MCP。技能调用名与 OAuth 凭据由各客户端管理，不能用一个客户端的登录结果代替另一个客户端。</p>
           </section>
         </div>
 
         <aside class="plugin-components" aria-labelledby="components-heading">
-          <h2 id="components-heading">包含组件 <span>90</span></h2>
+          <h2 id="components-heading">包含组件</h2>
 
           <section class="component-group">
             <h3>技能 <span>1</span></h3>
@@ -298,53 +298,65 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
 
         <section class="doc-section remote-mcp-section" id="remote-mcp" aria-labelledby="remote-mcp-heading">
           <h2 id="remote-mcp-heading">远程 MCP（可选）</h2>
-          <p class="readme-lead">
-            Library 插件 0.2.0 已包含 GBrain MCP 配置。更新并重载插件后，在 <code>/mcp</code> 中选择 <code>plugin:yisolib:gbrain</code> 完成 OAuth 登录。服务端部署身份绑定后，可使用账号已有的私人库、团队库和公共库权限；此前线上入口仍只提供身份检查。本地资料不会因安装或登录自动上传。
-          </p>
-
+          <p class="readme-lead">本地技能负责读取和整理你指定的资料；GBrain MCP 连接云端知识库。安装完整插件会带上连接配置，但仍需在当前 Agent 中完成 OAuth 登录。只复制技能不会连接 MCP，也不会自动上传资料。</p>
+          <p>统一地址：<a href="https://mcp.yiso.asia/mcp"><code>https://mcp.yiso.asia/mcp</code></a>。各 Agent 使用同一 Yiso 登录账号，分别保存自己的授权。</p>
           <div class="mcp-client-grid">
-            <article class="mcp-client">
+            <article class="mcp-client" id="mcp-claude">
               <h3>Claude Code</h3>
-              <div class="command command-light">
-                <code data-command="mcp-claude">/reload-plugins
-/mcp</code>
-                <button type="button" class="copy-button" data-copy aria-label="复制 Claude Code 远程 MCP 命令">复制</button>
-              </div>
-              <p class="small-note">在 <code>/mcp</code> 中为 <code>plugin:yisolib:gbrain</code> 登录，再调用其 <code>whoami</code> 核对身份与可用库。</p>
+              <p>安装完整插件后，重载并打开 MCP 列表：</p>
+              <div class="command command-light"><code data-command="mcp-claude">/reload-plugins
+/mcp</code><button type="button" class="copy-button" data-copy>复制</button></div>
+              <p class="small-note">选择 <code>plugin:yisolib:gbrain</code> 登录。授权后回到 Claude Code，核对连接状态。使用支持 OAuth CIMD 的当前版本。</p>
+              <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP 文档 ↗</a>
             </article>
-
-            <article class="mcp-client">
-              <h3>Cursor</h3>
-              <div class="command command-light">
-                <code data-command="mcp-cursor">cursor --add-mcp '{"name":"yiso-remote","url":"https://mcp.yiso.asia/mcp"}'
-cursor-agent mcp enable yiso-remote
-cursor-agent mcp login yiso-remote</code>
-                <button type="button" class="copy-button" data-copy aria-label="复制 Cursor 远程 MCP 命令">复制</button>
-              </div>
-              <p class="small-note"><code>enable</code> 是首次审批，<code>login</code> 会打开浏览器完成 OAuth。之后用 <code>cursor-agent mcp list</code> 检查状态：<code>requires_authentication</code> 表示还没登录，<code>ready</code> 才是连接成功；再用 <code>cursor-agent mcp list-tools yiso-remote</code> 确认能看到 <code>whoami</code>。</p>
-            </article>
-
-            <article class="mcp-client">
+            <article class="mcp-client" id="mcp-codex">
               <h3>Codex</h3>
-              <div class="command command-light">
-                <code data-command="mcp-codex">codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
-codex mcp login yiso-remote</code>
-                <button type="button" class="copy-button" data-copy aria-label="复制 Codex 远程 MCP 命令">复制</button>
-              </div>
-              <p class="small-note">登录后在会话中让 Codex 调用 <code>yiso-remote</code> 的 <code>whoami</code>。</p>
+              <p>完整插件：在插件的 MCP 连接入口登录。仅安装了 <code>$library</code>，或只需要 MCP？在终端运行：</p>
+              <div class="command command-light"><code data-command="mcp-codex">codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
+codex mcp login yiso-remote</code><button type="button" class="copy-button" data-copy>复制</button></div>
+              <p class="small-note">这组命令用于独立连接；完整插件已提供连接时无需重复添加。请使用支持 CIMD 的当前 Codex；桌面内置 CLI 与系统终端的版本可能不同。</p>
+              <a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli" target="_blank" rel="noopener noreferrer">Codex MCP 文档 ↗</a>
+            </article>
+            <article class="mcp-client" id="mcp-cursor">
+              <h3>Cursor 桌面</h3>
+              <p>将下面的服务项合并到 <code>~/.cursor/mcp.json</code> 的 <code>mcpServers</code> 中，保留已有连接：</p>
+              <div class="command command-light"><code data-command="mcp-cursor">{
+  "mcpServers": {
+    "yiso-remote": {
+      "url": "https://mcp.yiso.asia/mcp",
+      "auth": {
+        "CLIENT_ID": "https://mcp.yiso.asia/oauth/client-metadata.json",
+        "scopes": [
+          "openid",
+          "offline_access"
+        ]
+      }
+    }
+  }
+}</code><button type="button" class="copy-button" data-copy>复制</button></div>
+              <p class="small-note">在 Customize / MCP 设置中启用 <code>yiso-remote</code> 并点击登录。这里的 Client ID 是公开配置，无需填写密码或 Token。此配置面向桌面回调，Cursor 网页与云端 Agent 尚未验收。</p>
+              <a href="https://cursor.com/docs/mcp" target="_blank" rel="noopener noreferrer">Cursor MCP 文档 ↗</a>
+            </article>
+            <article class="mcp-client" id="mcp-other">
+              <h3>其他 Agent</h3>
+              <p>在该 Agent 的 MCP 设置中新增远程 HTTP / Streamable HTTP 服务：</p>
+              <div class="command command-light"><code data-command="mcp-other">https://mcp.yiso.asia/mcp</code><button type="button" class="copy-button" data-copy>复制地址</button></div>
+              <p class="small-note">选择 OAuth 登录。客户端需支持 PKCE 与 CIMD，或使用事先登记的客户端。按该 Agent 官方文档配置；仅支持静态 Token 或本地 stdio 的客户端不能直接套用此入口。</p>
+              <p class="small-note">Skills 与 MCP 是两项能力：支持其中一项，不代表另一项也可用。其他 Agent 的实际兼容性需逐个验证。</p>
             </article>
           </div>
-
-          <h3>认证兼容说明</h3>
-          <p>
-            <code>mcp.yiso.asia</code> 在 Logto 前提供轻量 OAuth 兼容层：补齐动态客户端注册端点、常见 loopback 回调和 <code>openid offline_access</code> scope，再把授权与令牌请求代理给 Logto。客户端元数据地址由注册接口按回调地址动态生成（形如 <code>https://mcp.yiso.asia/oauth/client-metadata/&lt;payload&gt;</code>），另保留固定的 <code>https://mcp.yiso.asia/oauth/client-metadata.json</code> 供 Cursor 等客户端兼容使用；两者都是公开信息，不是密钥。
-          </p>
+          <h3>连接后先核对权限</h3>
+          <div class="command command-light"><code data-command="mcp-check">请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
+          <p>首次登录会进入个人库开通流程。默认目标为私人库可读写、公共库只读；团队库需另行加入。准备中或开通失败时，以实际提示为准，不重复注册账号。</p>
+          <p class="small-note">当前验证：Codex 独立 MCP OAuth 登录通过；完整插件已被 Codex 识别。首次云端开库与知识库工具调用仍在验收；Claude Code、Cursor 及其他 Agent 的完整登录和资料流程尚待分别复验。</p>
+          <h3>登录时常见情况</h3>
           <ul class="plain-list">
-            <li>三个客户端都使用 OAuth 2.1 + PKCE，登录账号由 Logto 管理。</li>
-            <li>令牌由客户端保存；远程 MCP 服务不落库、不写日志。</li>
-            <li>GBrain 工具需服务端启用身份绑定；未绑定账号不会自动获得资料权限。</li>
+            <li>登录由 Yiso 的 Logto 身份服务完成。授权后应回到发起登录的 Agent；显示另一个 Agent 的名称时，先核对发起入口。</li>
+            <li>浏览器跳回 localhost / 127.0.0.1 却连接被拒绝：本机登录进程可能已超时，回到当前客户端重新发起登录。</li>
+            <li>出现 issuer mismatch 或“不支持客户端注册”：先核对客户端版本与服务配置，不关闭校验、不手动粘贴 Token。</li>
+            <li>登录成功后，还需看到连接就绪，并成功调用 <code>whoami</code>。浏览器成功页与服务健康检查不能替代这一步。</li>
           </ul>
-          <p class="small-note">旧手动连接若提示缺少 scope，可在 <code>~/.claude.json</code> 的 <code>yiso-remote</code> 条目中加入 <code>"oauth": {"scopes": "openid offline_access"}</code>。</p>
+
         </section>
 
         <section class="doc-section faq-section" id="faq" aria-labelledby="faq-heading">
@@ -352,15 +364,15 @@ codex mcp login yiso-remote</code>
           <div class="faq-list">
             <details>
               <summary>如何确认安装成功？</summary>
-                <p>Claude Code 输入 <code>/yisolib:library</code>；Cursor 输入 <code>/library</code>；Codex 输入 <code>$library</code>；其他 Agent 使用它注册的技能名。能进入读取和审阅流程即表示加载成功。</p>
+                <p>Claude Code 输入 <code>/yisolib:library</code>；Cursor 输入 <code>/library</code>；Codex 完整插件输入 <code>$yisolib:library</code>，独立技能输入 <code>$library</code>；其他 Agent 使用它注册的技能名。能进入读取和审阅流程即表示加载成功。</p>
             </details>
             <details>
               <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
-              <p>插件 0.2.0 同时包含本地 <code>library</code> Skill 和 GBrain MCP 配置。远程能力需要 OAuth 登录与服务端身份绑定，本地归档流程继续保留。只复制 Skill 的其他客户端安装方式仍需另配 MCP。</p>
+              <p>完整插件 0.2.1 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
             </details>
             <details>
               <summary>远程 MCP 登录失败怎么办？</summary>
-              <p>先确认 <code>https://mcp.yiso.asia/healthz</code> 返回正常，再重新执行对应客户端的 <code>login</code> 命令。Claude Code 的 <code>mcp list</code> 健康检查在部分本地环境会误报失败，以会话内 <code>/mcp</code> 状态或实际 <code>whoami</code> 调用为准。</p>
+              <p>回到发起登录的客户端重新发起授权。回调连接被拒绝通常需重新启动本机登录流程；issuer mismatch 需检查服务配置。登录后用连接就绪状态和实际 whoami 调用验收，不能只看浏览器成功页。</p>
             </details>
             <details>
               <summary>会自动读取我的邮箱吗？</summary>
@@ -380,7 +392,7 @@ cp -R "$tmp/plugins/yisolib/skills/library" ~/.claude/skills/</code>
             <details>
               <summary>如何更新和卸载？</summary>
               <div class="command command-light">
-                <code data-command="update">claude plugin marketplace update
+                <code data-command="update">claude plugin marketplace update yiso-marketplace
 claude plugin update yisolib</code>
                 <button type="button" class="copy-button" data-copy>复制</button>
               </div>
@@ -407,6 +419,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261130-gbrain-1" defer></script>
+    <script src="./app.js?v=20261130-multi-agent-2" defer></script>
   </body>
 </html>

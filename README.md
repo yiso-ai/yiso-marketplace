@@ -1,18 +1,14 @@
-# Yiso Library：Codex 与 Claude Code
+# Yiso Library：多 Agent 安装与 GBrain MCP
 
-Codex 兼容入口：`.codex-plugin/plugin.json`、`.mcp.json` 和 `.agents/plugins/marketplace.json`。支持的桌面 Codex 自带 CLI 可通过 `codex plugin marketplace add <本仓库目录>`、`codex plugin add yisolib@yiso-marketplace` 安装完整插件，包含 GBrain MCP。仅安装 `$library` 技能不会附带 MCP；已有本地技能不会被自动修改。
+安装页面：[yiso.asia](https://yiso.asia/)。Claude Code 与 Codex 提供完整插件；Cursor 与其他 Agent 分别安装技能和 MCP。仅复制 library 技能不会连接云端。
 
-GBrain 的 OAuth 签发方是 Logto，由受保护资源元数据直接发现；客户端必须校验返回的 `iss`。不要把 Claude Code 的登录成功页作为 Codex 已连接的证据。需使用支持 CIMD 的 Codex 桌面运行时；较旧的全局 CLI 可能仅支持 DCR。
+## 仓库用途
 
-以下保留原 Claude Code 安装与本地归档说明。旧的 OAuth 代理描述仅作历史说明，新客户端应以线上受保护资源元数据为准。
-
-# Library for Claude Code
-
-一个可安装的 Claude Code 插件示例：把 `library` Skill、插件索引和静态安装引导页放在同一个 Git 仓库里。
+可安装的 Claude Code / Codex 插件：把 `library` Skill、插件索引和静态安装引导页放在同一个 Git 仓库里。
 
 仓库根目录是插件市场，`plugins/yisolib/` 是插件根目录，`site/` 是给人看的安装页面。没有构建步骤，也没有运行时依赖。
 
-> **标准声明**：本插件市场和插件基于 Claude Code 插件标准。非 Claude Agent 安装插件时，需结合自身插件标准进行转换调整，不能假定目录、清单和调用方式可以直接复用。Claude Code 的插件组件默认从插件根目录的 `skills/`、`agents/`、`commands/`、`hooks/` 等位置加载；本仓库的插件根目录是 `plugins/yisolib/`。
+> Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
 
 ## 这个仓库包含什么
 
@@ -70,60 +66,56 @@ claude plugin install yisolib@yiso-marketplace
 
 `.claude-plugin/marketplace.json` 只是仓库内的插件索引，不是插件市场网站，也不需要账号或后端服务。
 
-## 远程 MCP（可选）
+## Codex 完整插件
 
-插件 0.2.0 已内置远程 MCP 配置，本地 `library` Skill 仍可独立使用。服务端启用 GBrain 身份绑定后，远程 MCP 提供当前用户获授权的知识库工具；部署前的 Phase 1 入口仍只提供 OAuth 身份检查。
-
-服务地址是 `https://mcp.yiso.asia/mcp`，首次连接会打开 Logto 登录页。三个客户端都使用同一套 OAuth 2.1 + PKCE 流程。
-
-### Claude Code
-
-安装插件后，在交互会话中执行：
-
-```text
-/reload-plugins
-/mcp
-```
-
-选择 `plugin:yisolib:gbrain` 完成登录，再调用其 `whoami` 核对身份与可用库。仅需独立 MCP、没有安装插件时，才使用原手动 `claude mcp add` 配置方式；避免重复添加同一入口。
-
-### Cursor
+使用支持插件与 OAuth CIMD 的当前 Codex（桌面自带 CLI 可能与系统终端版本不同）：
 
 ```bash
-cursor --add-mcp '{"name":"yiso-remote","url":"https://mcp.yiso.asia/mcp"}'
-cursor-agent mcp enable yiso-remote
-cursor-agent mcp login yiso-remote
+codex plugin marketplace add yiso-ai/yiso-marketplace
+codex plugin add yisolib@yiso-marketplace
 ```
 
-`enable` 是首次审批，`login` 会打开浏览器完成 OAuth；也可以在 Cursor 的 MCP 设置里点 `Login` 代替这两条命令。用 `cursor-agent mcp list` 检查状态：`requires_authentication` 表示尚未登录，`ready` 才是连接成功；`cursor-agent mcp list-tools yiso-remote` 能看到 `whoami` 即工具已加载。也可以直接在 `~/.cursor/mcp.json` 中加入：
+重新打开会话，使用 `$yisolib:library`。独立安装的技能使用 `$library`，两者不混淆。
 
-```json
-{
-  "mcpServers": {
-    "yiso-remote": {
-      "url": "https://mcp.yiso.asia/mcp",
-      "type": "streamable-http"
-    }
-  }
-}
-```
+## 远程 MCP
 
-### Codex
+统一地址 `https://mcp.yiso.asia/mcp`。同一 Yiso 账号在不同 Agent 中分别授权。安装或登录不会自动上传本地资料。
+
+- Claude Code 完整插件：`/reload-plugins` 后在 `/mcp` 中选择 `plugin:yisolib:gbrain` 登录。
+- Codex 完整插件：在插件的 MCP 连接入口登录。只安装独立技能时，可用下方独立连接命令；已有插件连接无需重复添加。
+- Cursor 桌面：把下方 JSON 服务项合并到 `~/.cursor/mcp.json`，保留其他连接，在 MCP 设置中启用并登录。Client ID 是公开的 CIMD 地址，无需填写 Secret。网页与云端 Cursor 尚未验收。
+- 其他 Agent：使用远程 Streamable HTTP 与 OAuth PKCE，支持 CIMD 或使用事先注册的客户端。按该 Agent 官方标准配置，不能假设任意客户端兼容。
+
+Codex 独立 MCP：
 
 ```bash
 codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
 codex mcp login yiso-remote
 ```
 
-### 认证兼容说明
-
-`mcp.yiso.asia` 在 Logto 前提供轻量 OAuth 兼容层：补齐动态客户端注册端点、常见 loopback 回调和 `openid offline_access` scope，再把授权与令牌请求代理给 Logto。客户端元数据地址由注册接口按回调地址动态生成（形如 `https://mcp.yiso.asia/oauth/client-metadata/<payload>`），另保留固定的 `https://mcp.yiso.asia/oauth/client-metadata.json` 供 Cursor 等客户端兼容使用；两者都是公开信息，不是密钥。令牌由客户端保存，服务端不落库、不写日志。
-
-如果 Claude Code 的授权请求没有携带 scope，可在 `~/.claude.json` 的 `yiso-remote` 条目中加入：
+Cursor 桌面：
 
 ```json
-"oauth": {"scopes": "openid offline_access"}
+{
+  "mcpServers": {
+    "yiso-remote": {
+      "url": "https://mcp.yiso.asia/mcp",
+      "auth": {
+        "CLIENT_ID": "https://mcp.yiso.asia/oauth/client-metadata.json",
+        "scopes": ["openid", "offline_access"]
+      }
+    }
+  }
+}
 ```
+
+登录由 Logto 完成，受保护资源元数据直接声明真实 issuer，客户端必须验证授权响应的 `iss`。不能通过关闭校验解决 issuer mismatch。回调 localhost 被拒绝时，回到发起登录的 Agent 重新发起，不复用过期链接。
+
+登录后先让 Agent 调用 `whoami` 核对可访问的库，不上传、不写入。首次开通目标为私人库读写、公共库只读；团队库需另行加入。准备中或失败以实际回执为准。
+
+验证范围（2026-11-30）：Codex 独立 MCP OAuth 登录已通过，插件清单已由 Codex 原生解析出 gbrain；首次云端开通、工具读取及其他客户端完整流程仍需实际验收。浏览器成功页不能代替工具调用结果。
+
+参考：[Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)、[Claude Code MCP](https://code.claude.com/docs/en/mcp)、[Cursor MCP](https://cursor.com/docs/mcp)。
 
 ## 调用
 
@@ -154,23 +146,9 @@ Word 增量：
 - 生成批次，先审阅再写入；写入后按回执报告新增、覆盖、跳过和待处理项。
 - 只把选中的关键图片和必要预览作为额外文件保存。
 
-## 插件内置 GBrain MCP（0.2.0）
+## 插件内置 GBrain MCP（0.2.1）
 
-插件根目录的 `.mcp.json` 声明远程 HTTP 服务 `gbrain`，地址为 `https://mcp.yiso.asia/mcp`。安装或更新插件后执行 `/reload-plugins`，再在 `/mcp` 中选择 `plugin:yisolib:gbrain` 完成 OAuth 登录；无需另外手工添加同地址的服务。已有手动 `yiso-remote` 配置时会显示为另一条连接，核验插件连接后可自行移除重复配置。
-
-插件包只包含公开地址，不包含个人 Token、客户端私钥或用户身份。客户端负责 OAuth/PKCE 与令牌保存。服务端启用 GBrain 身份绑定后，`whoami` 返回已有 GBrain 用户及其 private/team/public 授权；工具列表和读写权限取决于该用户实际授权。未绑定用户收到拒绝，不会自动创建私人库或加入团队。
-
-发布候选代码不等于线上部署：现有入口在部署后端桥接及保护绑定配置前仍只提供 Phase 1 的 OAuth 身份检查。完整服务端配置和验收见[后端接入与验收说明](https://github.com/yiso-ai/yiso-server/blob/codex/gbrain-plugin-oauth/GBRAIN_MCP.md)。完成登录后，需要从真实 Claude Code 会话调用 `whoami`、发现工具并读取合成样本，才能确认接入完成。
-
-本阶段只增加连接能力，`/yisolib:library` 原有本地 SQLite 归档工作流保持原样，安装或登录不会自动上传本地资料。只复制 `skills/library` 的手动安装、Cursor 或 Codex Skills 安装不携带插件根 `.mcp.json`，仍需按各客户端标准另配 MCP。
-
-本地验证：
-
-```bash
-claude plugin validate plugins/yisolib
-claude --plugin-dir ./plugins/yisolib
-# 在启动的交互会话中运行 /mcp 并完成登录。
-```
+`.mcp.json` 只包含公开连接地址，不含 Token、密钥或用户数据。Claude Code 和 Codex 清单均携带这一连接。服务端实现与验收范围见[后端说明](https://github.com/yiso-ai/yiso-server/blob/codex/gbrain-plugin-oauth/GBRAIN_MCP.md)。本地 library 仍使用其现有归档流程，连接 GBrain 不会自动把本地 SQLite 资料迁到云端。
 
 ## 本地合成演示
 
