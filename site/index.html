@@ -44,7 +44,7 @@
         <div class="plugin-identity">
           <p class="plugin-meta">
             <span>PLUGIN <b>/</b> YISOLIB</span>
-            <span class="version">v0.2.1</span>
+            <span class="version">v0.2.2</span>
           </p>
           <h1>Library</h1>
           <p class="plugin-summary">
@@ -348,7 +348,7 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
           <h3>连接后先核对权限</h3>
           <div class="command command-light"><code data-command="mcp-check">请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
           <p>首次登录会进入个人库开通流程。默认目标为私人库可读写、公共库只读；团队库需另行加入。准备中或开通失败时，以实际提示为准，不重复注册账号。</p>
-          <p class="small-note">当前验证：Codex 独立 MCP OAuth 登录通过；完整插件已被 Codex 识别。首次云端开库与知识库工具调用仍在验收；Claude Code、Cursor 及其他 Agent 的完整登录和资料流程尚待分别复验。</p>
+          <p class="small-note">当前验证：Codex 独立 MCP OAuth 登录通过；完整插件已被 Codex 识别。已完成首个新账号开通、136 项工具发现及私人库/公共库列表读取（当前均为空）；Claude Code、Cursor 及其他 Agent 的完整登录和资料流程尚待分别复验。</p>
           <h3>登录时常见情况</h3>
           <ul class="plain-list">
             <li>登录由 Yiso 的 Logto 身份服务完成。授权后应回到发起登录的 Agent；显示另一个 Agent 的名称时，先核对发起入口。</li>
@@ -368,7 +368,7 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
             </details>
             <details>
               <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
-              <p>完整插件 0.2.1 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
+              <p>完整插件 0.2.2 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
             </details>
             <details>
               <summary>远程 MCP 登录失败怎么办？</summary>
