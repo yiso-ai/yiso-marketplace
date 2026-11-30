@@ -13,7 +13,7 @@
     />
     <title>Library · 多 Agent 安装</title>
     <link rel="canonical" href="https://yiso.asia/" />
-    <link rel="stylesheet" href="./style.css?v=20261129-mcp-1" />
+    <link rel="stylesheet" href="./style.css?v=20261201-plugin-3" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -44,7 +44,7 @@
         <div class="plugin-identity">
           <p class="plugin-meta">
             <span>PLUGIN <b>/</b> YISOLIB</span>
-            <span class="version">v0.2.2</span>
+            <span class="version">v0.2.3</span>
           </p>
           <h1>Library</h1>
           <p class="plugin-summary">
@@ -311,7 +311,7 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
             </article>
             <article class="mcp-client" id="mcp-codex">
               <h3>Codex</h3>
-              <p>完整插件：在插件的 MCP 连接入口登录。仅安装了 <code>$library</code>，或只需要 MCP？在终端运行：</p>
+              <p>完整插件：在插件的 MCP 连接入口选择 <code>yiso_gbrain</code> 登录。仅安装了 <code>$library</code>，或只需要 MCP？在终端运行：</p>
               <div class="command command-light"><code data-command="mcp-codex">codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
 codex mcp login yiso-remote</code><button type="button" class="copy-button" data-copy>复制</button></div>
               <p class="small-note">这组命令用于独立连接；完整插件已提供连接时无需重复添加。请使用支持 CIMD 的当前 Codex；桌面内置 CLI 与系统终端的版本可能不同。</p>
@@ -368,7 +368,7 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
             </details>
             <details>
               <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
-              <p>完整插件 0.2.2 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
+              <p>完整插件 0.2.3 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
             </details>
             <details>
               <summary>远程 MCP 登录失败怎么办？</summary>
@@ -419,6 +419,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261130-multi-agent-2" defer></script>
+    <script src="./app.js?v=20261201-plugin-3" defer></script>
   </body>
 </html>

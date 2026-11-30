@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "gbrain": {
+    "yiso_gbrain": {
       "type": "http",
       "url": "https://mcp.yiso.asia/mcp",
       "startup_timeout_sec": 120,
