@@ -8,7 +8,7 @@
 
 仓库根目录是插件市场，`plugins/yisolib/` 是插件根目录，`site/` 是给人看的安装页面。没有构建步骤，也没有运行时依赖。
 
-> Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
+> Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与远程服务地址；Codex 使用 `codex.mcp.json` 设置 120 秒启动/调用超时，Claude Code 使用 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
 
 ## 这个仓库包含什么
 
@@ -113,7 +113,7 @@ Cursor 桌面：
 
 登录后先让 Agent 调用 `whoami` 核对可访问的库，不上传、不写入。首次开通目标为私人库读写、公共库只读；团队库需另行加入。准备中或失败以实际回执为准。
 
-验证范围（2026-11-30）：Codex 独立 MCP OAuth 登录已通过，插件清单已由 Codex 原生解析出 gbrain；首次云端开通、工具读取及其他客户端完整流程仍需实际验收。浏览器成功页不能代替工具调用结果。
+验证范围（2026-11-30）：Codex 独立 MCP OAuth 登录已通过，插件清单已由 Codex 原生解析出 gbrain；首个账号已完成开通与 136 项工具发现，私人库/公共库列表均读取成功且为空；团队库无授权。其他客户端完整流程仍需分别验收。浏览器成功页不能代替工具调用结果。
 
 参考：[Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)、[Claude Code MCP](https://code.claude.com/docs/en/mcp)、[Cursor MCP](https://cursor.com/docs/mcp)。
 
@@ -146,7 +146,7 @@ Word 增量：
 - 生成批次，先审阅再写入；写入后按回执报告新增、覆盖、跳过和待处理项。
 - 只把选中的关键图片和必要预览作为额外文件保存。
 
-## 插件内置 GBrain MCP（0.2.1）
+## 插件内置 GBrain MCP（0.2.2）
 
 `.mcp.json` 只包含公开连接地址，不含 Token、密钥或用户数据。Claude Code 和 Codex 清单均携带这一连接。服务端实现与验收范围见[后端说明](https://github.com/yiso-ai/yiso-server/blob/codex/gbrain-plugin-oauth/GBRAIN_MCP.md)。本地 library 仍使用其现有归档流程，连接 GBrain 不会自动把本地 SQLite 资料迁到云端。
 
