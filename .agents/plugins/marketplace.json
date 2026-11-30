@@ -1,0 +1,20 @@
+{
+  "name": "yiso-marketplace",
+  "interface": {
+    "displayName": "Yiso"
+  },
+  "plugins": [
+    {
+      "name": "yisolib",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yisolib"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

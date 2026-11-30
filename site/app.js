@@ -29,14 +29,17 @@ const commands = {
   "install-tarball": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.claude/skills\ncp -R "$tmp/plugins/yisolib/skills/library" ~/.claude/skills/`,
   "install-cursor": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.cursor/skills\ncp -R "$tmp/plugins/yisolib/skills/library" ~/.cursor/skills/`,
   "prompt-cursor": "/library 试读我指定的资料目录，先给我看拟归档清单，不要写库。",
+  "install-codex-plugin": `codex plugin marketplace add ${repo}\ncodex plugin add yisolib@yiso-marketplace`,
   "install-codex": `$skill-installer 从 ${repoUrl}/tree/main/plugins/yisolib/skills/library 安装 library`,
   "prompt-codex": "$library 试读我指定的资料目录，先给我看拟归档清单，不要写库。",
   "install-codex-manual": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.codex/skills\ncp -R "$tmp/plugins/yisolib/skills/library" ~/.codex/skills/`,
   "install-other": `SKILLS_DIR="/absolute/path/to/your-agent/skills"\ntmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p "$SKILLS_DIR"\ncp -R "$tmp/plugins/yisolib/skills/library" "$SKILLS_DIR/"`,
   "prompt-other": "使用 library 技能：试读我指定的资料目录，先给我看拟归档清单，不要写库。",
   "mcp-claude": "/reload-plugins\n/mcp",
-  "mcp-cursor": `cursor --add-mcp '{"name":"yiso-remote","url":"https://mcp.yiso.asia/mcp"}'\ncursor-agent mcp enable yiso-remote\ncursor-agent mcp login yiso-remote`,
+  "mcp-cursor": JSON.stringify({mcpServers: {"yiso-remote": {url: "https://mcp.yiso.asia/mcp", auth: {CLIENT_ID: "https://mcp.yiso.asia/oauth/client-metadata.json", scopes: ["openid", "offline_access"]}}}}, null, 2),
   "mcp-codex": "codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp\ncodex mcp login yiso-remote",
+  "mcp-other": "https://mcp.yiso.asia/mcp",
+  "mcp-check": "请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。",
   "prompt-draft": `${PLUGIN_COMMAND} 只试读这个目录，先列出会收录的 Memo、主归属和证据，不写数据库。`,
   "prompt-word": `${PLUGIN_COMMAND} 比对这份更新的 Word，只归档已核实的新增和修订；有候选旧稿时先让我确认。`,
   "prompt-archive": `${PLUGIN_COMMAND} 归档这批资料；新公司按主营业务归入申万 2021 二级，无法区分二级时归入一级。`,
@@ -87,6 +90,11 @@ agentTabs.forEach((tab, index) => {
     selectAgent(agentTabs[nextIndex].dataset.agentTab, true);
   });
 });
+
+const requestedAgent = new URLSearchParams(window.location.search).get("agent");
+if (agentTabs.some((tab) => tab.dataset.agentTab === requestedAgent)) {
+  selectAgent(requestedAgent);
+}
 
 document.querySelectorAll("[data-plugin-command]").forEach((node) => {
   node.textContent = PLUGIN_COMMAND;
