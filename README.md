@@ -19,6 +19,7 @@ yiso-marketplace/
 │   └── yisolib/                     # 插件根目录
 │       ├── .claude-plugin/
 │       │   └── plugin.json          # 插件清单
+│       ├── .mcp.json               # 内置远程 GBrain MCP（OAuth）
 │       └── skills/
 │           └── library/
 │               ├── SKILL.md         # 技能入口
@@ -63,18 +64,20 @@ claude plugin install yisolib@yiso-marketplace
 
 ## 远程 MCP（可选）
 
-插件安装和远程 MCP 是两条独立通道：插件提供本地的 `library` Skill；远程 MCP 提供带账号登录的在线工具入口。当前阶段远程 MCP 只提供 `whoami`，用于确认 OAuth 登录身份，不读取资料或写数据库。
+插件 0.2.0 已内置远程 MCP 配置，本地 `library` Skill 仍可独立使用。服务端启用 GBrain 身份绑定后，远程 MCP 提供当前用户获授权的知识库工具；部署前的 Phase 1 入口仍只提供 OAuth 身份检查。
 
 服务地址是 `https://mcp.yiso.asia/mcp`，首次连接会打开 Logto 登录页。三个客户端都使用同一套 OAuth 2.1 + PKCE 流程。
 
 ### Claude Code
 
-```bash
-claude mcp add --transport http yiso-remote https://mcp.yiso.asia/mcp
-claude mcp login yiso-remote
+安装插件后，在交互会话中执行：
+
+```text
+/reload-plugins
+/mcp
 ```
 
-登录后在 Claude Code 中打开 `/mcp`，或让 Claude 调用 `yiso-remote` 的 `whoami`。
+选择 `plugin:yisolib:gbrain` 完成登录，再调用其 `whoami` 核对身份与可用库。仅需独立 MCP、没有安装插件时，才使用原手动 `claude mcp add` 配置方式；避免重复添加同一入口。
 
 ### Cursor
 
@@ -142,6 +145,24 @@ Word 增量：
 - 为新公司按主营业务判断申万 2021 一级或二级行业。
 - 生成批次，先审阅再写入；写入后按回执报告新增、覆盖、跳过和待处理项。
 - 只把选中的关键图片和必要预览作为额外文件保存。
+
+## 插件内置 GBrain MCP（0.2.0）
+
+插件根目录的 `.mcp.json` 声明远程 HTTP 服务 `gbrain`，地址为 `https://mcp.yiso.asia/mcp`。安装或更新插件后执行 `/reload-plugins`，再在 `/mcp` 中选择 `plugin:yisolib:gbrain` 完成 OAuth 登录；无需另外手工添加同地址的服务。已有手动 `yiso-remote` 配置时会显示为另一条连接，核验插件连接后可自行移除重复配置。
+
+插件包只包含公开地址，不包含个人 Token、客户端私钥或用户身份。客户端负责 OAuth/PKCE 与令牌保存。服务端启用 GBrain 身份绑定后，`whoami` 返回已有 GBrain 用户及其 private/team/public 授权；工具列表和读写权限取决于该用户实际授权。未绑定用户收到拒绝，不会自动创建私人库或加入团队。
+
+发布候选代码不等于线上部署：现有入口在部署后端桥接及保护绑定配置前仍只提供 Phase 1 的 OAuth 身份检查。完整服务端配置和验收见[后端接入与验收说明](https://github.com/yiso-ai/yiso-server/blob/codex/gbrain-plugin-oauth/GBRAIN_MCP.md)。完成登录后，需要从真实 Claude Code 会话调用 `whoami`、发现工具并读取合成样本，才能确认接入完成。
+
+本阶段只增加连接能力，`/yisolib:library` 原有本地 SQLite 归档工作流保持原样，安装或登录不会自动上传本地资料。只复制 `skills/library` 的手动安装、Cursor 或 Codex Skills 安装不携带插件根 `.mcp.json`，仍需按各客户端标准另配 MCP。
+
+本地验证：
+
+```bash
+claude plugin validate plugins/yisolib
+claude --plugin-dir ./plugins/yisolib
+# 在启动的交互会话中运行 /mcp 并完成登录。
+```
 
 ## 本地合成演示
 
