@@ -1,0 +1,19 @@
+{
+  "name": "yisolib",
+  "description": "读取本地投研资料，拆分研究事项，保留出处与证据，并归档到 Library。",
+  "version": "0.2.1",
+  "author": {
+    "name": "Yiso"
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Yiso Library",
+        "shortDescription": "本地投研归档与 GBrain 知识库连接",
+        "developerName": "Yiso",
+        "category": "Productivity"
+      }
+    }
+  }
+}
