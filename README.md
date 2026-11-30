@@ -1,6 +1,6 @@
 # Yiso Library：Codex 与 Claude Code
 
-Codex 兼容入口：`plugin.json`、`mcp.json`、`.codex-plugin/plugin.json` 和 `.agents/plugins/marketplace.json`。支持的桌面 Codex 自带 CLI 可通过 `codex plugin marketplace add <本仓库目录>`、`codex plugin add yisolib@yiso-marketplace` 安装完整插件，包含 GBrain MCP。仅安装 `$library` 技能不会附带 MCP；已有本地技能不会被自动修改。
+Codex 兼容入口：`.codex-plugin/plugin.json`、`.mcp.json` 和 `.agents/plugins/marketplace.json`。支持的桌面 Codex 自带 CLI 可通过 `codex plugin marketplace add <本仓库目录>`、`codex plugin add yisolib@yiso-marketplace` 安装完整插件，包含 GBrain MCP。仅安装 `$library` 技能不会附带 MCP；已有本地技能不会被自动修改。
 
 GBrain 的 OAuth 签发方是 Logto，由受保护资源元数据直接发现；客户端必须校验返回的 `iss`。不要把 Claude Code 的登录成功页作为 Codex 已连接的证据。需使用支持 CIMD 的 Codex 桌面运行时；较旧的全局 CLI 可能仅支持 DCR。
 

@@ -6,5 +6,11 @@
     "name": "Yiso"
   },
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Yiso Library",
+    "shortDescription": "本地投研归档与 GBrain 知识库连接",
+    "developerName": "Yiso",
+    "category": "Productivity"
+  }
 }
