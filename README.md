@@ -228,3 +228,7 @@ python3 -m http.server 4173 --directory site
 Codex 的插件服务命名为 `yiso_gbrain`，避免被用户配置中的旧 `gbrain` 连接遮蔽；Claude Code 保留命名空间内的 `plugin:yisolib:gbrain`。该问题已由真实 Codex app-server 的临时会话复现，改名后返回 `pluginId=yisolib@yiso-marketplace`，而不是旧的全局连接。
 
 安装插件后可运行 `python3 scripts/check-codex-plugin.py --codex <当前 Codex 可执行文件>`。需要 Python 3.11+；脚本仅在临时进程中禁用其他手动连接，创建不持久化的测试会话，不调用模型、不复制 OAuth 凭据，不修改配置。它验证注册来源；OAuth 登录和实际读取另行验收。
+
+### 终端与系统代理不一致
+
+若浏览器能登录，而命令行客户端报 ECONNRESET，先核对客户端是否使用了系统已配置的代理。可在仓库目录用 `python3 scripts/with-system-proxy.py claude ...` 启动当前命令；该辅助脚本只继承现有系统代理，保留显式环境变量，不修改系统或用户配置，不输出代理凭据。

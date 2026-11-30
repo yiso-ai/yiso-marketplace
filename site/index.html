@@ -61,7 +61,7 @@
             </div>
             <div>
               <dt>更新</dt>
-              <dd><time datetime="2026-11-30">2026/11/30</time></dd>
+              <dd><time datetime="2026-12-01">2026/12/01</time></dd>
             </div>
           </dl>
 
@@ -348,7 +348,7 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
           <h3>连接后先核对权限</h3>
           <div class="command command-light"><code data-command="mcp-check">请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
           <p>首次登录会进入个人库开通流程。默认目标为私人库可读写、公共库只读；团队库需另行加入。准备中或开通失败时，以实际提示为准，不重复注册账号。</p>
-          <p class="small-note">当前验证：Codex 独立 MCP OAuth 登录通过；完整插件已被 Codex 识别。已完成首个新账号开通、136 项工具发现及私人库/公共库列表读取（当前均为空）；Claude Code、Cursor 及其他 Agent 的完整登录和资料流程尚待分别复验。</p>
+          <p class="small-note">当前验证：Codex 完整插件已完成 OAuth 登录、136 项工具发现、私人库／公共库读取（均为空），并正确拒绝未授权的团队库访问。Claude Code 已完成 OAuth，工具读取仍在复验；Cursor 与其他 Agent 尚待分别验收。</p>
           <h3>登录时常见情况</h3>
           <ul class="plain-list">
             <li>登录由 Yiso 的 Logto 身份服务完成。授权后应回到发起登录的 Agent；显示另一个 Agent 的名称时，先核对发起入口。</li>
@@ -373,6 +373,10 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
             <details>
               <summary>远程 MCP 登录失败怎么办？</summary>
               <p>回到发起登录的客户端重新发起授权。回调连接被拒绝通常需重新启动本机登录流程；issuer mismatch 需检查服务配置。登录后用连接就绪状态和实际 whoami 调用验收，不能只看浏览器成功页。</p>
+            </details>
+            <details>
+              <summary>浏览器能登录，但命令行报 ECONNRESET？</summary>
+              <p>核对命令行客户端是否使用了系统已配置的代理。仓库中的 <code>scripts/with-system-proxy.py</code> 可为单次命令继承现有系统代理，保留显式环境变量，不修改系统配置。OAuth 成功后仍需确认 MCP 工具能实际调用。</p>
             </details>
             <details>
               <summary>会自动读取我的邮箱吗？</summary>
