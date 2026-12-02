@@ -1,0 +1,30 @@
+site/style.css
+  s_0429729570fd69::t_deae119f368269 328-336,340,350,354-355,361-368
+  s_0429729570fd69::t_c92da2726993b0 326,339,346,349,353,357,360
+  s_0429729570fd69::t_31f892344ae1c8 327,910-911
+site/index.html
+  s_0429729570fd69::t_deae119f368269 190-193
+  s_0429729570fd69::t_bd2d69dfdf95e8 188-189,195-196,198-200
+  s_0429729570fd69::t_7f6e82e8d41bc9 345
+  s_0429729570fd69::t_c92da2726993b0 187
+  s_0429729570fd69::t_ba11493feb1174 16
+  s_0429729570fd69::t_454662359be69e 194,197
+site/app.js
+  s_0429729570fd69::t_7f6e82e8d41bc9 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "cb9344606e86aa848a6b7f19827b03a6a1d64a97",
+  "prompts": {},
+  "sessions": {
+    "s_0429729570fd69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2362a-e531-7263-aab0-2c21f4b82f70",
+        "model": "deepseek-v4.1-flash[1M]"
+      },
+      "human_author": "li.pp <li.pp@trip.com>"
+    }
+  }
+}
