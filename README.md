@@ -10,6 +10,17 @@
 
 > Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与远程服务地址；Codex 使用 `codex.mcp.json` 设置 120 秒启动/调用超时，Claude Code 使用 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
 
+## 更新入口示例
+
+编辑 `onboarding/examples.json`，再运行：
+
+```bash
+python3 scripts/sync-quickstart.py
+python3 scripts/sync-quickstart.py --check
+```
+
+同一份文案会同步到 Codex 插件详情页、Claude Code / Cursor 的 `yiso-quickstart` Skill 和安装页。现有示例是占位，正式替换前先用新注册、只读公共库的账号核实答案和出处。打开快速开始只展示问题，不会自动查询。
+
 ## 这个仓库包含什么
 
 ```text

@@ -118,7 +118,7 @@
                   <code data-command="install-cursor">tmp="$(mktemp -d)"
 curl -fsSL https://github.com/yiso-ai/yiso-marketplace/archive/refs/heads/main.tar.gz | tar -xz -C "$tmp" --strip-components=1
 mkdir -p ~/.cursor/skills
-cp -R "$tmp/plugins/yisolib/skills/library" ~/.cursor/skills/</code>
+cp -R "$tmp/plugins/yisolib/skills/library" "$tmp/plugins/yisolib/skills/yiso-quickstart" ~/.cursor/skills/</code>
                   <button type="button" class="copy-button" data-copy aria-label="复制 Cursor 安装命令">复制</button>
                 </div>
               </li>
@@ -130,7 +130,7 @@ cp -R "$tmp/plugins/yisolib/skills/library" ~/.cursor/skills/</code>
                 </div>
               </li>
             </ol>
-            <p class="install-hint">可在 <code>Customize → Skills</code> 中确认 <code>library</code> 已加载。</p>
+            <p class="install-hint">可在 <code>Customize → Skills</code> 中确认 <code>library</code> 和 <code>yiso-quickstart</code> 已加载。</p>
           </div>
 
           <div class="agent-panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" data-agent-panel="codex" hidden>
@@ -197,6 +197,19 @@ cp -R "$tmp/plugins/yisolib/skills/library" "$SKILLS_DIR/"</code>
 
       <div class="plugin-body">
         <div class="plugin-reading">
+          <section class="doc-section" id="quickstart" aria-labelledby="quickstart-heading">
+            <h2 id="quickstart-heading">从一个问题开始</h2>
+            <p>连接 Yiso 后，选一句复制到你的 Agent。以下是公共库示例，实际能看到的资料取决于你的账号权限。</p>
+            <p>Codex 可在插件详情页选示例；Claude Code 输入 <code>/yisolib:yiso-quickstart</code>；Cursor 输入 <code>/yiso-quickstart</code>。只接 MCP 也可以直接复制下面的问题。</p>
+            <!-- yiso:examples:start -->
+            <ol>
+              <li><div class="command"><code>用 Yiso Library 查找公共库里的公司研究资料，按公司分组列出标题和出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 1">复制</button></div></li>
+              <li><div class="command"><code>用 Yiso Library 找一篇公共库里的行业研究资料，总结它的核心观点，并附上来源。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 2">复制</button></div></li>
+              <li><div class="command"><code>用 Yiso Library 查找公共库里关于同一家公司的两份资料，对比共同观点和差异，并标明出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 3">复制</button></div></li>
+            </ol>
+            <!-- yiso:examples:end -->
+          </section>
+
           <section class="doc-section" id="usage" aria-labelledby="readme-heading">
             <h2 id="readme-heading">使用说明</h2>
             <p class="readme-lead">
