@@ -1,0 +1,24 @@
+site/style.css
+  s_0429729570fd69::t_08fce14e9bbef8 326-356
+site/index.html
+  s_0429729570fd69::t_58f86fa62de9d9 16,341
+  s_0429729570fd69::t_08fce14e9bbef8 52,85-93
+site/app.js
+  s_0429729570fd69::t_08fce14e9bbef8 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "f53f25e768b011f858e53d9ee0deb9234302f9c3",
+  "prompts": {},
+  "sessions": {
+    "s_0429729570fd69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2362a-e531-7263-aab0-2c21f4b82f70",
+        "model": "deepseek-v4.1-flash[1M]"
+      },
+      "human_author": "li.pp <li.pp@trip.com>"
+    }
+  }
+}
