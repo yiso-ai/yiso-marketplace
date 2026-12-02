@@ -1,4 +1,4 @@
-# Yiso Library：多 Agent 安装与 GBrain MCP
+# Yiso Library：多 Agent 安装与 Yiso MCP
 
 安装页面：[yiso.asia](https://yiso.asia/)。Claude Code 与 Codex 提供完整插件；Cursor 与其他 Agent 分别安装技能和 MCP。仅复制 library 技能不会连接云端。
 
@@ -10,7 +10,7 @@
 
 > Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与远程服务地址；Codex 使用 `codex.mcp.json` 设置 120 秒启动/调用超时，Claude Code 使用 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
 
-## 更新 GBrain 入口示例
+## 更新入口示例
 
 编辑 `onboarding/examples.json`，再运行：
 
@@ -19,7 +19,7 @@ python3 scripts/sync-quickstart.py
 python3 scripts/sync-quickstart.py --check
 ```
 
-同一份 GBrain 公共库示例会同步到 Codex 插件详情页、Claude Code / Cursor 的 `yiso-quickstart` Skill 和安装页，不改变本地 Library 归档流程。现有示例是占位，正式替换前先用新注册、只读公共库的账号核实答案和出处。打开快速开始只展示问题，不会自动查询。
+同一份 Yiso 公共库示例会同步到 Codex 插件详情页、Claude Code / Cursor 的 `yiso-quickstart` Skill 和安装页，不改变本地 Library 归档流程。现有示例是占位，正式替换前先用新注册、只读公共库的账号核实答案和出处。打开快速开始只展示问题，不会自动查询。
 
 ## 这个仓库包含什么
 
@@ -34,7 +34,7 @@ yiso-marketplace/
 │   └── yisolib/                     # 插件根目录
 │       ├── .claude-plugin/
 │       │   └── plugin.json          # 插件清单
-│       ├── .mcp.json               # 内置远程 GBrain MCP（OAuth）
+│       ├── .mcp.json               # 内置远程 Yiso MCP（OAuth）
 │       └── skills/
 │           └── library/
 │               ├── SKILL.md         # 技能入口
@@ -92,8 +92,8 @@ codex plugin add yisolib@yiso-marketplace
 
 统一地址 `https://mcp.yiso.asia/mcp`。同一 Yiso 账号在不同 Agent 中分别授权。安装或登录不会自动上传本地资料。
 
-- Claude Code 完整插件：`/reload-plugins` 后在 `/mcp` 中选择 `plugin:yisolib:gbrain` 登录。
-- Codex 完整插件：在插件的 MCP 连接入口选择 `yiso_gbrain` 登录。只安装独立技能时，可用下方独立连接命令；已有插件连接无需重复添加。
+- Claude Code 完整插件：`/reload-plugins` 后在 `/mcp` 中找到 Yiso Library 插件提供的连接并登录。
+- Codex 完整插件：打开 Yiso Library 插件，在 MCP 连接入口登录。只安装独立技能时，可用下方独立连接命令；已有插件连接无需重复添加。
 - Cursor 桌面：把下方 JSON 服务项合并到 `~/.cursor/mcp.json`，保留其他连接，在 MCP 设置中启用并登录。Client ID 是公开的 CIMD 地址，无需填写 Secret。网页与云端 Cursor 尚未验收。
 - 其他 Agent：使用远程 Streamable HTTP 与 OAuth PKCE，支持 CIMD 或使用事先注册的客户端。按该 Agent 官方标准配置，不能假设任意客户端兼容。
 
@@ -124,7 +124,7 @@ Cursor 桌面：
 
 登录后先让 Agent 调用 `whoami` 核对可访问的库，不上传、不写入。首次开通目标为私人库读写、公共库只读；团队库需另行加入。准备中或失败以实际回执为准。
 
-验证范围（2026-11-30）：Codex 独立 MCP OAuth 登录已通过，插件清单已由 Codex 原生解析出 gbrain；首个账号已完成开通与 136 项工具发现，私人库/公共库列表均读取成功且为空；团队库无授权。其他客户端完整流程仍需分别验收。浏览器成功页不能代替工具调用结果。
+验证范围（2026-11-30）：Codex 独立 MCP OAuth 登录已通过，Codex 已识别插件内置连接；首个账号已完成开通与 136 项工具发现，私人库/公共库列表均读取成功且为空；团队库无授权。其他客户端完整流程仍需分别验收。浏览器成功页不能代替工具调用结果。
 
 参考：[Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)、[Claude Code MCP](https://code.claude.com/docs/en/mcp)、[Cursor MCP](https://cursor.com/docs/mcp)。
 
@@ -157,9 +157,9 @@ Word 增量：
 - 生成批次，先审阅再写入；写入后按回执报告新增、覆盖、跳过和待处理项。
 - 只把选中的关键图片和必要预览作为额外文件保存。
 
-## 插件内置 GBrain MCP（0.2.3）
+## 插件内置 Yiso MCP（0.2.3）
 
-`.mcp.json` 只包含公开连接地址，不含 Token、密钥或用户数据。Claude Code 和 Codex 清单均携带这一连接。服务端实现与验收范围见[后端说明](https://github.com/yiso-ai/yiso-server/blob/codex/gbrain-plugin-oauth/GBRAIN_MCP.md)。本地 library 仍使用其现有归档流程，连接 GBrain 不会自动把本地 SQLite 资料迁到云端。
+`.mcp.json` 只包含公开连接地址，不含 Token、密钥或用户数据。Claude Code 和 Codex 清单均携带这一连接。本地 library 仍使用其现有归档流程，连接 Yiso MCP 不会自动把本地 SQLite 资料迁到云端。
 
 ## 本地合成演示
 
@@ -236,7 +236,7 @@ python3 -m http.server 4173 --directory site
 
 ## Codex 同名连接回归（0.2.3）
 
-Codex 的插件服务命名为 `yiso_gbrain`，避免被用户配置中的旧 `gbrain` 连接遮蔽；Claude Code 保留命名空间内的 `plugin:yisolib:gbrain`。该问题已由真实 Codex app-server 的临时会话复现，改名后返回 `pluginId=yisolib@yiso-marketplace`，而不是旧的全局连接。
+Codex 和 Claude Code 的插件连接与手动配置的连接分开识别。该问题已由真实 Codex app-server 的临时会话复现，改名后返回 `pluginId=yisolib@yiso-marketplace`，而不是旧的全局连接。
 
 安装插件后可运行 `python3 scripts/check-codex-plugin.py --codex <当前 Codex 可执行文件>`。需要 Python 3.11+；脚本仅在临时进程中禁用其他手动连接，创建不持久化的测试会话，不调用模型、不复制 OAuth 凭据，不修改配置。它验证注册来源；OAuth 登录和实际读取另行验收。
 

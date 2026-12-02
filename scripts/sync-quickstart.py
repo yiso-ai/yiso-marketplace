@@ -32,12 +32,12 @@ def render():
     skill_path = PLUGIN / "skills/yiso-quickstart/SKILL.md"
     skill = """---
 name: yiso-quickstart
-description: 在用户明确要求 GBrain 快速开始、示例提问或公共知识库用法时，展示可复制的起步问题。
+description: 在用户明确要求 示例提问、快速开始或 Yiso 公共库用法时，展示可复制的起步问题。
 ---
 
-# GBrain 快速开始
+# 示例提问
 
-仅展示以下示例并让用户选一句。打开这个 Skill 不会自动查询、读取本地文件、修改权限或写入知识库。需要查询时，由用户明确发起，并使用当前 Agent 已连接的 GBrain MCP，仅查询公共库。公开知识不足就说明缺少证据，不改查本地 Library、私人库或团队库。
+仅展示以下示例并让用户选一句。打开这个 Skill 不会自动查询、读取本地文件、修改权限或写入知识库。需要查询时，由用户明确发起，并使用当前 Agent 已连接的 Yiso MCP，仅查询公共库。公开知识不足就说明缺少证据，不改查本地 Library、私人库或团队库。
 
 """ + "\n".join(f"{i}. {prompt}" for i, prompt in enumerate(prompts, 1)) + "\n"
 

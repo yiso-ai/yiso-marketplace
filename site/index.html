@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Claude Code、Codex、Cursor 与其他 Agent 的 Library 安装和 GBrain MCP 接入指引。分别安装技能、连接账号并核对知识库权限。"
+      content="Claude Code、Codex、Cursor 与其他 Agent 的 Library 安装和 Yiso MCP 接入指引。分别安装技能、连接账号并核对知识库权限。"
     />
     <meta
       name="plugin-standard"
@@ -33,7 +33,7 @@
           </span>
         </a>
         <nav aria-label="站点导航">
-          <a class="header-link" href="#remote-mcp">远程 MCP</a>
+          <a class="header-link" href="#remote-mcp">Yiso MCP</a>
           <a class="header-link" data-repo-link href="https://github.com/yiso-ai/yiso-marketplace" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </nav>
       </div>
@@ -79,7 +79,7 @@
             <span class="terminal-icon" aria-hidden="true">&gt;_</span>
             <h2 id="install-heading">安装</h2>
           </div>
-          <p class="install-note">选择你使用的 Agent。Claude Code、Codex 可安装完整插件；Cursor 与其他 Agent 分别安装技能、连接 GBrain。</p>
+          <p class="install-note">选择你使用的 Agent。Claude Code、Codex 可安装完整插件；Cursor 与其他 Agent 分别安装技能、连接 Yiso MCP。</p>
 
           <div class="agent-tabs" role="tablist" aria-label="选择安装目标">
             <button type="button" class="agent-tab is-active" id="tab-claude" role="tab" aria-selected="true" aria-controls="panel-claude" data-agent-tab="claude">Claude Code</button>
@@ -134,7 +134,7 @@ cp -R "$tmp/plugins/yisolib/skills/library" "$tmp/plugins/yisolib/skills/yiso-qu
           </div>
 
           <div class="agent-panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" data-agent-panel="codex" hidden>
-            <p class="agent-note">推荐安装完整 Codex 插件，包含 <code>library</code> 技能与 GBrain MCP。请使用支持 <code>codex plugin</code> 和 OAuth CIMD 的当前客户端。</p>
+            <p class="agent-note">推荐安装完整 Codex 插件，包含 <code>library</code> 技能与 Yiso MCP。请使用支持 <code>codex plugin</code> 和 OAuth CIMD 的当前客户端。</p>
             <ol class="install-steps">
               <li>
                 <h3><span>01</span>安装完整插件</h3>
@@ -144,7 +144,7 @@ codex plugin add yisolib@yiso-marketplace</code><button type="button" class="cop
               <li>
                 <h3><span>02</span>重新打开会话并使用</h3>
                 <div class="command"><code>$yisolib:library 试读我指定的资料目录，先给我看拟归档清单，不要写库。</code><button type="button" class="copy-button" data-copy>复制</button></div>
-                <p class="install-hint">在插件的 MCP 连接入口登录 GBrain。若仅需本地归档，可选择下方的独立技能安装。</p>
+                <p class="install-hint">在插件的 MCP 连接入口登录 Yiso MCP。若仅需本地归档，可选择下方的独立技能安装。</p>
               </li>
             </ol>
             <details class="manual-fallback"><summary>仅安装本地技能（不含 MCP）</summary>
@@ -197,19 +197,6 @@ cp -R "$tmp/plugins/yisolib/skills/library" "$SKILLS_DIR/"</code>
 
       <div class="plugin-body">
         <div class="plugin-reading">
-          <section class="doc-section" id="quickstart" aria-labelledby="quickstart-heading">
-            <h2 id="quickstart-heading">GBrain 快速开始</h2>
-            <p>连接 GBrain 后，选一句复制到你的 Agent，试试浏览公开知识、带出处地回答问题或比较两条知识。以下示例只查 GBrain 公共库，不读取本地 Library。</p>
-            <p>Codex 可在插件详情页选示例；Claude Code 输入 <code>/yisolib:yiso-quickstart</code>；Cursor 输入 <code>/yiso-quickstart</code>。只接 MCP 也可以直接复制下面的问题。</p>
-            <!-- yiso:examples:start -->
-            <ol>
-              <li><div class="command"><code>用 GBrain 浏览公共库，找几条公开研究知识，按主题分组，并列出对应的知识页出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 1">复制</button></div></li>
-              <li><div class="command"><code>用 GBrain 从公共库选一家有研究资料的公司，梳理主营业务和关键风险，每条结论标明出处；没有证据就说明。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 2">复制</button></div></li>
-              <li><div class="command"><code>用 GBrain 在公共库找同一主题的两条知识，比较结论和依据，指出哪些地方不一致，并分别标注出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 3">复制</button></div></li>
-            </ol>
-            <!-- yiso:examples:end -->
-          </section>
-
           <section class="doc-section" id="usage" aria-labelledby="readme-heading">
             <h2 id="readme-heading">使用说明</h2>
             <p class="readme-lead">
@@ -273,7 +260,7 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
             <p>这个插件没有内置 API Key 或必填服务配置。目标 Library 路径、资料来源和写入范围由你的本地环境与本轮任务确定。</p>
 
             <h3>兼容性说明</h3>
-            <p>Claude Code 与 Codex 分别提供各自的插件及市场清单，共用 <code>skills/library</code> 和 GBrain MCP 地址。Cursor 与其他 Agent 可按自身标准加载技能、连接远程 MCP。技能调用名与 OAuth 凭据由各客户端管理，不能用一个客户端的登录结果代替另一个客户端。</p>
+            <p>Claude Code 与 Codex 分别提供各自的插件及市场清单，共用 <code>skills/library</code> 和 Yiso MCP 地址。Cursor 与其他 Agent 可按自身标准加载技能、连接远程 MCP。技能调用名与 OAuth 凭据由各客户端管理，不能用一个客户端的登录结果代替另一个客户端。</p>
           </section>
         </div>
 
@@ -310,8 +297,8 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
         </aside>
 
         <section class="doc-section remote-mcp-section" id="remote-mcp" aria-labelledby="remote-mcp-heading">
-          <h2 id="remote-mcp-heading">远程 MCP（可选）</h2>
-          <p class="readme-lead">本地技能负责读取和整理你指定的资料；GBrain MCP 连接云端知识库。安装完整插件会带上连接配置，但仍需在当前 Agent 中完成 OAuth 登录。只复制技能不会连接 MCP，也不会自动上传资料。</p>
+          <h2 id="remote-mcp-heading">Yiso MCP（可选）</h2>
+          <p class="readme-lead">本地技能负责读取和整理你指定的资料；Yiso MCP 连接云端知识库。安装完整插件会带上连接配置，但仍需在当前 Agent 中完成 OAuth 登录。只复制技能不会连接 MCP，也不会自动上传资料。</p>
           <p>统一地址：<a href="https://mcp.yiso.asia/mcp"><code>https://mcp.yiso.asia/mcp</code></a>。各 Agent 使用同一 Yiso 登录账号，分别保存自己的授权。</p>
           <div class="mcp-client-grid">
             <article class="mcp-client" id="mcp-claude">
@@ -319,12 +306,12 @@ python assets/starter/starter.py serve --db /tmp/library-demo.sqlite --port 8765
               <p>安装完整插件后，重载并打开 MCP 列表：</p>
               <div class="command command-light"><code data-command="mcp-claude">/reload-plugins
 /mcp</code><button type="button" class="copy-button" data-copy>复制</button></div>
-              <p class="small-note">选择 <code>plugin:yisolib:gbrain</code> 登录。授权后回到 Claude Code，核对连接状态。使用支持 OAuth CIMD 的当前版本。</p>
+              <p class="small-note">在 <code>/mcp</code> 中找到 Yiso Library 插件提供的连接并登录。授权后回到 Claude Code，核对连接状态。使用支持 OAuth CIMD 的当前版本。</p>
               <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP 文档 ↗</a>
             </article>
             <article class="mcp-client" id="mcp-codex">
               <h3>Codex</h3>
-              <p>完整插件：在插件的 MCP 连接入口选择 <code>yiso_gbrain</code> 登录。仅安装了 <code>$library</code>，或只需要 MCP？在终端运行：</p>
+              <p>完整插件：打开 Yiso Library 插件，在 MCP 连接入口登录。仅安装了 <code>$library</code>，或只需要 MCP？在终端运行：</p>
               <div class="command command-light"><code data-command="mcp-codex">codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp
 codex mcp login yiso-remote</code><button type="button" class="copy-button" data-copy>复制</button></div>
               <p class="small-note">这组命令用于独立连接；完整插件已提供连接时无需重复添加。请使用支持 CIMD 的当前 Codex；桌面内置 CLI 与系统终端的版本可能不同。</p>
@@ -359,9 +346,21 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
             </article>
           </div>
           <h3>连接后先核对权限</h3>
-          <div class="command command-light"><code data-command="mcp-check">请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
+          <div class="command command-light"><code data-command="mcp-check">请调用 Yiso MCP 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
           <p>首次登录会进入个人库开通流程。默认目标为私人库可读写、公共库只读；团队库需另行加入。准备中或开通失败时，以实际提示为准，不重复注册账号。</p>
           <p class="small-note">当前验证：Codex 完整插件已完成 OAuth 登录、136 项工具发现、私人库／公共库读取（均为空），并正确拒绝未授权的团队库访问。Claude Code 已完成 OAuth，工具读取仍在复验；Cursor 与其他 Agent 尚待分别验收。</p>
+          <section id="quickstart" aria-labelledby="quickstart-heading">
+            <h3 id="quickstart-heading">示例提问</h3>
+            <p>连接 Yiso MCP 后，选一句复制到你的 Agent。可以查公开资料、核对出处，或对比不同资料的观点。这些示例只查公共库，不读取本地文件。</p>
+            <p>Codex 可在插件详情页选示例；Claude Code 输入 <code>/yisolib:yiso-quickstart</code>；Cursor 输入 <code>/yiso-quickstart</code>。只接 MCP 也可以直接复制下面的问题。</p>
+            <!-- yiso:examples:start -->
+            <ol>
+              <li><div class="command"><code>帮我看看 Yiso 公共库里有哪些公开投研资料，按主题列出几篇，并附上出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 1">复制</button></div></li>
+              <li><div class="command"><code>从 Yiso 公共库找一家有研究资料的公司，梳理主营业务和主要风险，每条结论附上出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 2">复制</button></div></li>
+              <li><div class="command"><code>在 Yiso 公共库找两篇关于同一主题的资料，说说它们的观点哪里一致、哪里不同，并分别附上出处。</code><button type="button" class="copy-button" data-copy aria-label="复制示例提问 3">复制</button></div></li>
+            </ol>
+            <!-- yiso:examples:end -->
+          </section>
           <h3>登录时常见情况</h3>
           <ul class="plain-list">
             <li>登录由 Yiso 的 Logto 身份服务完成。授权后应回到发起登录的 Agent；显示另一个 Agent 的名称时，先核对发起入口。</li>
@@ -380,11 +379,11 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
                 <p>Claude Code 输入 <code>/yisolib:library</code>；Cursor 输入 <code>/library</code>；Codex 完整插件输入 <code>$yisolib:library</code>，独立技能输入 <code>$library</code>；其他 Agent 使用它注册的技能名。能进入读取和审阅流程即表示加载成功。</p>
             </details>
             <details>
-              <summary>远程 MCP 和安装 Library 插件是什么关系？</summary>
-              <p>完整插件 0.2.3 包含本地 library 技能与 GBrain MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
+              <summary>Yiso MCP 和安装 Library 插件是什么关系？</summary>
+              <p>完整插件 0.2.3 包含本地 library 技能与 Yiso MCP 配置，支持 Claude Code 和 Codex 各自的清单。远程连接需要在当前客户端完成 OAuth。只复制技能时，按上方对应客户端指引另配 MCP。</p>
             </details>
             <details>
-              <summary>远程 MCP 登录失败怎么办？</summary>
+              <summary>Yiso MCP 登录失败怎么办？</summary>
               <p>回到发起登录的客户端重新发起授权。回调连接被拒绝通常需重新启动本机登录流程；issuer mismatch 需检查服务配置。登录后用连接就绪状态和实际 whoami 调用验收，不能只看浏览器成功页。</p>
             </details>
             <details>
