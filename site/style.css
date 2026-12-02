@@ -172,9 +172,16 @@ pre {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(22rem, 1fr);
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface) 34%,
+    var(--bg-soft) 72%,
+    var(--bg-soft) 100%
+  );
   box-shadow: var(--shadow);
 }
 
@@ -186,7 +193,6 @@ pre {
 .plugin-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   margin: 0 0 1.15rem;
   color: var(--muted);
@@ -201,15 +207,6 @@ pre {
   margin-inline: 0.25rem;
   color: var(--line-strong);
   font-weight: 400;
-}
-
-.version {
-  padding: 0.18rem 0.42rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
 }
 
 h1,
@@ -227,10 +224,14 @@ h1 {
 }
 
 .plugin-summary {
-  max-width: 42rem;
-  margin: 0.95rem 0 0;
-  color: var(--muted);
-  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  max-width: 40rem;
+  margin: 1.05rem 0 0;
+  color: color-mix(in srgb, var(--text) 58%, var(--muted));
+  font-size: clamp(1.04rem, 1.45vw, 1.16rem);
+  font-weight: 450;
+  line-height: 1.75;
+  letter-spacing: 0.003em;
+  text-wrap: pretty;
 }
 
 .plugin-spec {
@@ -296,8 +297,6 @@ h1 {
 .plugin-install {
   min-width: 0;
   padding: 2.1rem;
-  border-left: 1px solid var(--line);
-  background: var(--bg-soft);
 }
 
 .section-title {
@@ -853,6 +852,14 @@ summary:focus-visible {
   .plugin-hero,
   .plugin-body {
     grid-template-columns: 1fr;
+  }
+
+  .plugin-hero {
+    background-image: linear-gradient(
+      180deg,
+      var(--surface) 0%,
+      var(--bg-soft) 100%
+    );
   }
 
   .plugin-install {
