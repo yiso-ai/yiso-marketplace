@@ -323,35 +323,49 @@ h1 {
   font-size: 0.85rem;
 }
 
-.agent-quickstart {
-  margin-top: 1rem;
-  padding: 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
-  border-radius: 0.78rem;
-  background: var(--surface);
+.agent-shortcut {
+  grid-column: 1 / -1;
+  padding: 1.3rem 2.1rem 1.4rem;
+  background: var(--accent-faint);
 }
 
-.agent-quickstart-label {
-  margin: 0 0 0.25rem;
+.agent-shortcut-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+}
+
+.agent-shortcut-label {
+  margin: 0;
   color: var(--accent);
   font-family: var(--mono);
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.agent-quickstart h3 {
-  font-size: 0.94rem;
+.agent-shortcut h2 {
+  font-size: 1.08rem;
 }
 
-.agent-quickstart > p:not(.agent-quickstart-label) {
-  margin: 0.35rem 0 0;
+.agent-shortcut-copy > p:not(.agent-shortcut-label) {
+  max-width: 48rem;
+  margin: 0.3rem 0 0;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.8rem;
 }
 
-.agent-quickstart .command {
-  margin-top: 0.65rem;
+.agent-shortcut-command {
+  margin: 0.9rem 0 0;
+}
+
+.agent-shortcut-command .copy-button {
+  margin: 0.25rem;
+  padding-inline: 0.8rem;
+  border-left: 0;
+  border-radius: 0.45rem;
 }
 
 .agent-tabs {
@@ -893,7 +907,8 @@ summary:focus-visible {
   }
 
   .plugin-identity,
-  .plugin-install {
+  .plugin-install,
+  .agent-shortcut {
     padding: 1.25rem;
   }
 
