@@ -27,7 +27,7 @@ const commands = {
   "install-market": `claude plugin marketplace add ${repo}`,
   "install-plugin": "claude plugin install yisolib@yiso-marketplace",
   "install-tarball": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.claude/skills\ncp -R "$tmp/plugins/yisolib/skills/library" ~/.claude/skills/`,
-  "install-cursor": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.cursor/skills\ncp -R "$tmp/plugins/yisolib/skills/library" ~/.cursor/skills/`,
+  "install-cursor": `tmp="$(mktemp -d)"\ncurl -fsSL ${archiveUrl} | tar -xz -C "$tmp" --strip-components=1\nmkdir -p ~/.cursor/skills\ncp -R "$tmp/plugins/yisolib/skills/library" "$tmp/plugins/yisolib/skills/yiso-quickstart" ~/.cursor/skills/`,
   "prompt-cursor": "/library 试读我指定的资料目录，先给我看拟归档清单，不要写库。",
   "install-codex-plugin": `codex plugin marketplace add ${repo}\ncodex plugin add yisolib@yiso-marketplace`,
   "install-codex": `$skill-installer 从 ${repoUrl}/tree/main/plugins/yisolib/skills/library 安装 library`,
