@@ -13,7 +13,7 @@
     />
     <title>Yiso GBrain · 登录与 Agent 连接</title>
     <link rel="canonical" href="https://yiso.asia/" />
-    <link rel="stylesheet" href="./style.css?v=20261202-gbrain" />
+    <link rel="stylesheet" href="./style.css?v=20261202-agent-install" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -49,7 +49,7 @@
           </p>
           <h1>Yiso GBrain</h1>
           <p class="plugin-summary">
-            登录 Yiso 后，在 Claude Code、Codex、Cursor 等 Agent 中连接 GBrain，查询你获准访问的研究知识库，核对资料出处。
+            Yiso GBrain 让 Codex、Claude Code、Cursor 连接你的 Yiso 研究知识库：登录后检索资料、核对出处，并按账号权限访问公共库、私人库和团队库。
           </p>
           <dl class="plugin-spec">
             <div>
@@ -81,6 +81,16 @@
             <h2 id="install-heading">登录并连接</h2>
           </div>
           <p class="install-note">GBrain 通过 Yiso 账号授权访问。安装插件不等于登录；需要在当前 Agent 的 MCP 连接入口完成 OAuth。可访问的库以账号权限为准。</p>
+
+          <div class="agent-quickstart">
+            <p class="agent-quickstart-label">最快方式</p>
+            <h3>把网址发给你的 Agent</h3>
+            <p>不用逐步复制命令。让 Agent 读取本页，自动按当前客户端完成安装或连接、引导登录，并先核对权限。</p>
+            <div class="command command-light">
+              <code data-command="agent-install">请打开 https://yiso.asia/ ，按页面说明帮我在当前 Agent 中安装或连接 Yiso GBrain；完成后引导我登录 Yiso，并先只读检查我可以访问哪些库。</code>
+              <button type="button" class="copy-button" data-copy aria-label="复制发给 Agent 的安装指令">复制指令</button>
+            </div>
+          </div>
 
           <div class="agent-tabs" role="tablist" aria-label="选择 Agent">
             <button type="button" class="agent-tab is-active" id="tab-claude" role="tab" aria-selected="true" aria-controls="panel-claude" data-agent-tab="claude">Claude Code</button>
@@ -328,6 +338,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261202-gbrain" defer></script>
+    <script src="./app.js?v=20261202-agent-install" defer></script>
   </body>
 </html>

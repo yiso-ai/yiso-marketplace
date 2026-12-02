@@ -22,6 +22,7 @@ const repo = detectRepo();
 const repoUrl = `https://github.com/${repo}`;
 
 const commands = {
+  "agent-install": "请打开 https://yiso.asia/ ，按页面说明帮我在当前 Agent 中安装或连接 Yiso GBrain；完成后引导我登录 Yiso，并先只读检查我可以访问哪些库。",
   "install-market": `claude plugin marketplace add ${repo}`,
   "install-plugin": "claude plugin install yisolib@yiso-marketplace",
   "install-codex-plugin": `codex plugin marketplace add ${repo}\ncodex plugin add yisolib@yiso-marketplace`,
