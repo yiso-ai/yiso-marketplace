@@ -346,7 +346,7 @@ codex mcp login yiso-remote</code><button type="button" class="copy-button" data
             </article>
           </div>
           <h3>连接后先核对权限</h3>
-          <div class="command command-light"><code data-command="mcp-check">请调用 Yiso MCP 的 whoami，列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
+          <div class="command command-light"><code data-command="mcp-check">请用 Yiso MCP 列出我可访问的库；先不要上传资料或写入。</code><button type="button" class="copy-button" data-copy>复制检查提示</button></div>
           <p>首次登录会进入个人库开通流程。默认目标为私人库可读写、公共库只读；团队库需另行加入。准备中或开通失败时，以实际提示为准，不重复注册账号。</p>
           <p class="small-note">当前验证：Codex 完整插件已完成 OAuth 登录、136 项工具发现、私人库／公共库读取（均为空），并正确拒绝未授权的团队库访问。Claude Code 已完成 OAuth，工具读取仍在复验；Cursor 与其他 Agent 尚待分别验收。</p>
           <section id="quickstart" aria-labelledby="quickstart-heading">
@@ -435,6 +435,6 @@ claude plugin update yisolib</code>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="./app.js?v=20261201-plugin-3" defer></script>
+    <script src="./app.js?v=20261202-yiso-copy" defer></script>
   </body>
 </html>

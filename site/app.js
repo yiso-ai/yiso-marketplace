@@ -39,7 +39,7 @@ const commands = {
   "mcp-cursor": JSON.stringify({mcpServers: {"yiso-remote": {url: "https://mcp.yiso.asia/mcp", auth: {CLIENT_ID: "https://mcp.yiso.asia/oauth/client-metadata.json", scopes: ["openid", "offline_access"]}}}}, null, 2),
   "mcp-codex": "codex mcp add yiso-remote --url https://mcp.yiso.asia/mcp\ncodex mcp login yiso-remote",
   "mcp-other": "https://mcp.yiso.asia/mcp",
-  "mcp-check": "请调用 Yiso GBrain 的 whoami，列出我可访问的库；先不要上传资料或写入。",
+  "mcp-check": "请用 Yiso MCP 列出我可访问的库；先不要上传资料或写入。",
   "prompt-draft": `${PLUGIN_COMMAND} 只试读这个目录，先列出会收录的 Memo、主归属和证据，不写数据库。`,
   "prompt-word": `${PLUGIN_COMMAND} 比对这份更新的 Word，只归档已核实的新增和修订；有候选旧稿时先让我确认。`,
   "prompt-archive": `${PLUGIN_COMMAND} 归档这批资料；新公司按主营业务归入申万 2021 二级，无法区分二级时归入一级。`,
