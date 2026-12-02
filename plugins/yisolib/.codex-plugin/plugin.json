@@ -10,11 +10,11 @@
   "interface": {
     "displayName": "Yiso Library",
     "shortDescription": "本地投研归档与 GBrain 知识库连接",
-    "longDescription": "在 Yiso Library 中查找公开投研资料、梳理公司和行业信息，并回看可用的资料出处。登录后可用的资料和归档能力取决于你的账号权限。",
+    "longDescription": "连接 GBrain 后，可检索公共知识库、核对知识出处并比较不同结论。以下入口示例针对 GBrain，不涉及本地 Library 归档。",
     "defaultPrompt": [
-      "用 Yiso Library 查找公共库里的公司研究资料，按公司分组列出标题和出处。",
-      "用 Yiso Library 找一篇公共库里的行业研究资料，总结它的核心观点，并附上来源。",
-      "用 Yiso Library 查找公共库里关于同一家公司的两份资料，对比共同观点和差异，并标明出处。"
+      "用 GBrain 浏览公共库，找几条公开研究知识，按主题分组，并列出对应的知识页出处。",
+      "用 GBrain 从公共库选一家有研究资料的公司，梳理主营业务和关键风险，每条结论标明出处；没有证据就说明。",
+      "用 GBrain 在公共库找同一主题的两条知识，比较结论和依据，指出哪些地方不一致，并分别标注出处。"
     ],
     "developerName": "Yiso",
     "category": "Productivity"
