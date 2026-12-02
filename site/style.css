@@ -446,7 +446,8 @@ h1 {
   color: var(--code-text);
   font-size: 0.75rem;
   line-height: 1.65;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   scrollbar-width: thin;
 }
 
@@ -841,6 +842,21 @@ summary:focus-visible {
 }
 
 @media (max-width: 620px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.68rem;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.9rem;
+  }
+
+  .header-link {
+    white-space: nowrap;
+  }
+
   .plugin-page {
     padding-block: 1.2rem 3.2rem;
   }
