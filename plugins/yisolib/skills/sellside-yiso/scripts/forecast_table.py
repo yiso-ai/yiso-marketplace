@@ -294,7 +294,32 @@ def prepare_comparison(spec):
     return spec
 
 
-def _word_table(document, title, headers, rows, width, period=""):
+def _word_font_names(style):
+    """Use caller font names, selected local files, or the document's own style."""
+    configured = any(os.environ.get('YISO_' + role + suffix)
+                     for role in ('CJK', 'LATIN', 'YAHEI', 'ARIAL')
+                     for suffix in ('_FONT', '_BOLD_FONT'))
+    names = {key: style[key] for key in ('font', 'east_asian_font') if style.get(key)}
+    if configured:
+        from PIL import ImageFont
+        from yiso_typography import font_files
+        latin, cjk = font_files()
+        names.setdefault('font', ImageFont.truetype(latin, 16).getname()[0])
+        names.setdefault('east_asian_font', ImageFont.truetype(cjk, 16).getname()[0])
+    return names, configured
+
+
+def _apply_word_fonts(run, names):
+    from docx.oxml.ns import qn
+    if names.get('font'):
+        run.font.name = names['font']
+        run._element.get_or_add_rPr().rFonts.set(qn('w:cs'), names['font'])
+    if names.get('east_asian_font'):
+        fonts = run._element.get_or_add_rPr().get_or_add_rFonts()
+        fonts.set(qn('w:eastAsia'), names['east_asian_font'])
+
+
+def _word_table(document, title, headers, rows, width, period="", font_style=None):
     from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
     from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.oxml import OxmlElement
@@ -306,8 +331,14 @@ def _word_table(document, title, headers, rows, width, period=""):
     table.autofit = False
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     dpi = style["dpi"]
-    body = compact_tp.mixed_font(round(style["body_pt"]*dpi/72))
-    columns, anchors, cuts, _ = compact_tp.plan_columns(headers, rows, style, round(width*dpi))
+    font_names, configured = _word_font_names(font_style or {})
+    if configured:
+        body = compact_tp.mixed_font(round(style["body_pt"]*dpi/72))
+        columns, anchors, cuts, _ = compact_tp.plan_columns(headers, rows, style, round(width*dpi))
+    else:
+        # Word resolves document fonts and wraps these unmeasured cells itself.
+        body, columns, anchors = None, [], []
+        cuts = [width*dpi*j/len(headers) for j in range(len(headers)+1)]
     for j, col in enumerate(table.columns):
         col.width = Inches((cuts[j+1]-cuts[j])/dpi)
     margins = OxmlElement("w:tblCellMar")
@@ -345,7 +376,7 @@ def _word_table(document, title, headers, rows, width, period=""):
             if index == 0 and period:
                 fmt.tab_stops.add_tab_stop(Inches(width)-Pt(8), WD_TAB_ALIGNMENT.RIGHT)
                 text += "\t" + period
-            elif index > 0:
+            elif index > 0 and columns:
                 content = columns[column]
                 lines = content.cells[index-1]
                 text = "\n".join(lines)
@@ -364,16 +395,16 @@ def _word_table(document, title, headers, rows, width, period=""):
                     fmt.right_indent = Inches(max(0, cell_end-anchor)/dpi)
                 else:
                     fmt.left_indent = Inches(max(0, anchor-cell_start)/dpi)
+            if index > 0 and not columns:
+                p.alignment = (WD_ALIGN_PARAGRAPH.RIGHT if column in compact_tp.RIGHT_COLUMNS
+                               else WD_ALIGN_PARAGRAPH.LEFT)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             shade = OxmlElement("w:shd")
             fill = style["title_fill"] if index == 0 else style["header_fill"] if index == 1 else "#FFFFFF"
             shade.set(qn("w:fill"), fill.lstrip("#"))
             cell._tc.get_or_add_tcPr().append(shade)
             run = p.add_run(text)
-            run.font.name = "Arial"
-            fonts = run._element.get_or_add_rPr().rFonts
-            for attr, face in (("eastAsia", "Microsoft YaHei"), ("hAnsi", "Arial"), ("cs", "Arial")):
-                fonts.set(qn("w:" + attr), face)
+            _apply_word_fonts(run, font_names)
             run.font.size = Pt(style["body_pt"])
             run.font.bold = index < 2
             run.font.color.rgb = RGBColor.from_string("FFFFFF" if index < 2 else "000000")
@@ -393,13 +424,13 @@ def append_comparison(doc, spec, *, before=None, width=None):
     if width is None:
         width = (section.page_width - section.left_margin - section.right_margin) / 914400
     headers, period = compact_tp.page_headers(normalized, headers)
-    table = _word_table(doc, title, headers, rows, width, period)
+    font_style = spec.get("style", {})
+    table = _word_table(doc, title, headers, rows, width, period, font_style)
     note = doc.add_paragraph()
     note.paragraph_format.space_before = Pt(2)
     note.paragraph_format.space_after = Pt(0)
     run = note.add_run(compact_tp.table_note(normalized, rows))
-    run.font.name = "Arial"
-    run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+    _apply_word_fonts(run, _word_font_names(font_style)[0])
     run.font.size = Pt(9)
     run.font.color.rgb = RGBColor.from_string("000000")
     if before is not None:

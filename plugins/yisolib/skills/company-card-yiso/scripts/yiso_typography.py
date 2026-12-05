@@ -8,7 +8,7 @@ import unicodedata
 
 
 def script_runs(text):
-    """Yield (uses_yahei, substring), keeping financial Latin text and numbers in Arial."""
+    """Yield (uses_cjk_face, substring) for the user-selected font pair."""
     start = 0
     previous = None
     for index, char in enumerate(text):
@@ -17,7 +17,7 @@ def script_runs(text):
             current = bool(previous)
         else:
             current = unicodedata.east_asian_width(char) in ('W', 'F', 'H')
-            # Verbatim fullwidth forms need the CJK face; Arial lacks those glyphs.
+            # Fullwidth forms use the selected CJK face.
         if previous is not None and current != previous:
             yield previous, text[start:index]
             start = index
@@ -26,30 +26,26 @@ def script_runs(text):
         yield previous, text[start:]
 
 
-@lru_cache(maxsize=32)
 def font_files(bold=False, cjk_path=None, latin_path=None):
-    """Resolve licensed installed fonts. No font binaries are included with the skill."""
+    """Load only font files explicitly selected by the user's local Agent."""
     from PIL import ImageFont
 
-    def find(explicit, env_key, filename, family):
-        override = explicit or os.environ.get(env_key)
-        roots = [Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts',
-                 Path(os.environ.get('LOCALAPPDATA', '.')) / 'Microsoft/Windows/Fonts']
-        candidates = [override] if override else [*(root / filename for root in roots), filename]
-        for candidate in candidates:
-            try:
-                face = ImageFont.truetype(str(candidate), 16)
-            except OSError:
-                continue
-            if face.getname()[0].casefold() not in family:
-                continue
-            return str(face.path)
-        raise OSError(f'找不到所需字体 {filename}，请通过 {env_key} 指向已安装的匹配字体。')
+    def find(explicit, env_key, legacy_key):
+        selected = explicit or os.environ.get(env_key) or os.environ.get(legacy_key)
+        if not selected:
+            raise OSError(f"Client font not configured: set {env_key} to a locally available font file.")
+        try:
+            path = Path(selected).expanduser().resolve(strict=True)
+            if not path.is_file():
+                raise OSError("Not a font file")
+            ImageFont.truetype(str(path), 16)
+        except (OSError, ValueError):
+            raise OSError(f"Cannot load the user-selected font for {env_key}; select a readable local font file.") from None
+        return str(path)
 
     suffix = '_BOLD_FONT' if bold else '_FONT'
-    latin = find(latin_path, 'YISO_ARIAL' + suffix, 'arialbd.ttf' if bold else 'arial.ttf', {'arial'})
-    cjk = find(cjk_path, 'YISO_YAHEI' + suffix, 'msyhbd.ttc' if bold else 'msyh.ttc',
-               {'microsoft yahei', '微软雅黑'})
+    latin = find(latin_path, 'YISO_LATIN' + suffix, 'YISO_ARIAL' + suffix)
+    cjk = find(cjk_path, 'YISO_CJK' + suffix, 'YISO_YAHEI' + suffix)
     return latin, cjk
 
 
@@ -98,11 +94,14 @@ class MixedFont:
 
 
 @lru_cache(maxsize=128)
-def mixed_font(size_px, bold=False, *, cjk_path=None, latin_path=None):
+def _mixed_font(size, paths):
     from PIL import ImageFont
-    size = max(1, round(size_px))
-    paths = font_files(bold, cjk_path, latin_path)
     return MixedFont(size, *(ImageFont.truetype(path, size) for path in paths))
+
+
+def mixed_font(size_px, bold=False, *, cjk_path=None, latin_path=None):
+    paths = font_files(bold, cjk_path, latin_path)
+    return _mixed_font(max(1, round(size_px)), paths)
 
 
 def draw_mixed(draw, xy, text, *, font, fill, anchor='la'):

@@ -28,8 +28,6 @@
     ]
   },
   "style": {
-    "font": "Arial",
-    "east_asian_font": "Microsoft YaHei",
     "body_pt": 10,
     "title_fill": "#161474",
     "header_fill": "#312EA7",

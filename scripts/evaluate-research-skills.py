@@ -1,9 +1,9 @@
 """Evaluate the research skills locally, using synthetic inputs and no services.
 
-Requires Python 3.10+ and Pillow. By default the skills' own strict font resolver
-is used. --layout-fonts explicitly substitutes four installed fonts *only inside
-this evaluation process*. That mode tests data and layout, does not validate the
-required production fonts, and reports the fonts' actual family/style names.
+Requires Python 3.10+ and Pillow. The optional client renderers use only fonts
+selected in the user's environment. --fonts selects four local files through
+the same environment variables used by the renderers; no font family is required.
+The report records the actual family/style names for visual review.
 
 Example:
   python -B scripts/evaluate-research-skills.py --output /new/evaluation-directory
@@ -18,6 +18,7 @@ from copy import deepcopy
 import hashlib
 import importlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -84,25 +85,61 @@ def load_modules(skills):
     return {name: importlib.import_module(name) for name in names}
 
 
-def setup_fonts(modules, layout_fonts):
+FONT_ENV = tuple('YISO_' + role + suffix
+                 for role in ('CJK', 'LATIN', 'YAHEI', 'ARIAL')
+                 for suffix in ('_FONT', '_BOLD_FONT'))
+
+
+def setup_fonts(modules, fonts):
     from PIL import ImageFont
     typography = modules["yiso_typography"]
-    if layout_fonts:
-        cjk, cjk_bold, latin, latin_bold = [str(p.resolve(strict=True)) for p in layout_fonts]
-        # Use the real installed files without modifying their family metadata or
-        # the skills' resolver. This replacement is restricted to this process.
-        def evaluation_font_files(bold=False, cjk_path=None, latin_path=None):
-            return (latin_bold, cjk_bold) if bold else (latin, cjk)
-        typography.font_files = evaluation_font_files
-        typography.mixed_font.cache_clear()
+    if fonts:
+        keys = ('YISO_CJK_FONT', 'YISO_CJK_BOLD_FONT', 'YISO_LATIN_FONT', 'YISO_LATIN_BOLD_FONT')
+        os.environ.update(zip(keys, (str(path.expanduser().resolve(strict=True)) for path in fonts)))
     families = {}
     for bold in (False, True):
         latin, cjk = typography.font_files(bold)
         for name, file in (("latin", latin), ("cjk", cjk)):
             face = ImageFont.truetype(file, 16)
             families[name + ("_bold" if bold else "")] = list(face.getname())
-    return {"mode": "alternate_fonts_for_layout_only" if layout_fonts else "production_fonts",
-            "required_font_acceptance": not bool(layout_fonts), "actual_faces": families}
+    return {"mode": "user_selected_local_fonts", "actual_faces": families,
+            "provider_fonts_required": False, "visual_readability_review": "required"}
+
+
+def font_selection_checks(modules):
+    typography = modules["yiso_typography"]
+    regular, bold = typography.font_files(), typography.font_files(True)
+    selected = {'YISO_LATIN_FONT': regular[0], 'YISO_CJK_FONT': regular[1],
+                'YISO_LATIN_BOLD_FONT': bold[0], 'YISO_CJK_BOLD_FONT': bold[1]}
+    previous = {key: os.environ[key] for key in FONT_ENV if key in os.environ}
+    try:
+        for key in FONT_ENV:
+            os.environ.pop(key, None)
+        rejected(typography.font_files, OSError)
+        legacy = {key.replace('LATIN', 'ARIAL').replace('CJK', 'YAHEI'): value
+                  for key, value in selected.items()}
+        os.environ.update(legacy)
+        require(typography.font_files() == regular, "Legacy font path compatibility changed")
+        require(typography.font_files(True) == bold, "Legacy bold font path compatibility changed")
+        os.environ.update({key: '/missing-client-font.ttf' for key in legacy})
+        os.environ.update(selected)
+        require(typography.font_files() == regular, "Generic font selection must override legacy settings")
+        require(typography.font_files(True) == bold, "Generic bold font selection must override legacy settings")
+        os.environ['YISO_CJK_FONT'] = '/missing-client-font.ttf'
+        rejected(typography.font_files, OSError)
+        require(typography.font_files(cjk_path=regular[1], latin_path=regular[0]) == regular,
+                "Explicit client paths must override environment settings")
+        os.environ.update(selected)
+        os.environ.pop('YISO_CJK_BOLD_FONT')
+        os.environ.pop('YISO_YAHEI_BOLD_FONT')
+        rejected(lambda: typography.font_files(True), OSError)
+        return {"unconfigured_rejected": True, "invalid_selection_rejected": True,
+                "legacy_paths_supported": True, "generic_settings_take_priority": True,
+                "explicit_paths_take_priority": True, "bold_selection_required": True}
+    finally:
+        for key in FONT_ENV:
+            os.environ.pop(key, None)
+        os.environ.update(previous)
 
 
 def image_check(file, expected_width=None, dpi=None):
@@ -160,7 +197,7 @@ def figure_positions(card_file, figure_files):
     return result
 
 
-def evaluate(skills, output, layout_fonts):
+def evaluate(skills, output, fonts):
     report = {"scope": "offline synthetic data and local rendering only", "checks": [],
               "ai_client_acceptance": "not tested", "live_service_acceptance": "not tested"}
     def check(name, callback):
@@ -289,9 +326,10 @@ def evaluate(skills, output, layout_fonts):
                 "Card narrative does not declare the shared company and periods")
         return context
     check("company_card_shared_subject_period_currency_and_cutoff", shared_card_context)
-    fonts_ready = check("font_environment", lambda: report.update(fonts=setup_fonts(modules, layout_fonts)))
+    fonts_ready = check("font_environment", lambda: report.update(fonts=setup_fonts(modules, fonts)))
     if not fonts_ready:
         return report
+    check("user_font_selection_boundaries", lambda: font_selection_checks(modules))
     figures = {"sellside": output / "forecast-pe.png", "sankey": output / "profit-quarter.png",
                "snapshot": output / "snapshot.png"}
     def render_forecast():
@@ -350,8 +388,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skills", type=Path, default=Path(__file__).resolve().parents[1] / "plugins/yisolib/skills")
     parser.add_argument("--output", type=Path, required=True, help="New directory for the report and rendered PNGs")
-    parser.add_argument("--layout-fonts", type=Path, nargs=4, metavar=("CJK", "CJK_BOLD", "LATIN", "LATIN_BOLD"),
-                        help="Explicit alternate fonts for layout-only evaluation; not production-font acceptance")
+    parser.add_argument("--fonts", "--layout-fonts", dest="fonts", type=Path, nargs=4,
+                        metavar=("CJK", "CJK_BOLD", "LATIN", "LATIN_BOLD"),
+                        help="User-selected local font files; --layout-fonts is a compatibility alias")
     args = parser.parse_args()
     if sys.version_info < (3, 10):
         parser.error("Python 3.10+ is required")
@@ -362,7 +401,7 @@ def main():
     skills = args.skills.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    report = evaluate(skills, output, args.layout_fonts)
+    report = evaluate(skills, output, args.fonts)
     report.update(python=".".join(map(str, sys.version_info[:3])), pillow=PIL.__version__)
     report["passed"] = all(check["status"] == "passed" for check in report["checks"])
     report["passed_checks"] = sum(check["status"] == "passed" for check in report["checks"])

@@ -1,8 +1,8 @@
 {
   "files": {
-    "company-card-yiso/SKILL.md": "48dda7219dc84be290fa4a7bca8917d95e27fe1754eddd3f8890b9ae180c21e9",
-    "company-card-yiso/references/季度利润桑基图.md": "de676f59396956be753bdfd3b96c189af22ac69028fa26f7963cb6774f48b455",
-    "company-card-yiso/references/快照口径.md": "ff42156b8a53343f2cf647f172761adc1e7dbf134b46316ba3958d9fff659e8d",
+    "company-card-yiso/SKILL.md": "9f186e6b3a28df2250190d0e609ad1bd140c0da6e5973b6cb3234efde7e5ce79",
+    "company-card-yiso/references/季度利润桑基图.md": "220a8f638d81bdbcc657b944835a70063acbdb7b4195f1c2babb5aa187258c92",
+    "company-card-yiso/references/快照口径.md": "c516b34c6b42aea894264081374dc08209239597007b72eb20e57370dc9624d8",
     "company-card-yiso/references/财务指标模板.json": "86c4be7b0d5b620375068d2694bdcc476d925984e018cfb114d9f1ea7a1c53c4",
     "company-card-yiso/scripts/draw_profit_sankey.py": "618bdd4fcc6fa4bb462a01227bc148a468c4374db4f3677ad0c860a9d2df0bcd",
     "company-card-yiso/scripts/income_statement_layout.py": "9197fce55a1fb2b1f0efdc6c6221dfc959c81a2819457c302c0f2ce74d050969",
@@ -10,31 +10,31 @@
     "company-card-yiso/scripts/profit_sankey.py": "3d9dbaa2687e0675f275ff7398d439cdf6721d7445a342b7b868aa8d713b4a30",
     "company-card-yiso/scripts/render_snapshot.py": "02004d8f20549d1a70ffe84412cfdb9fbbb7c178b3c502886a61769b654453ed",
     "company-card-yiso/scripts/sankey_amounts.py": "85cfae7af0690d6054018897c40bcb22202552cc49adbd693cdef91e6c7c7daf",
-    "company-card-yiso/scripts/yiso_typography.py": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351",
-    "company-initial-research-yiso/SKILL.md": "6df3f1d069b585849a12c21379d09b92989731125a01075557f1b48f2e83c63a",
+    "company-card-yiso/scripts/yiso_typography.py": "fbc7675575b714927c858bbbcb37780815f9b5c83397af4f408c23f30af0f16e",
+    "company-initial-research-yiso/SKILL.md": "c957d4c4f208051e3bc1f6f539fae24ee14059fb3d251b39ab77a5b649811d63",
     "company-initial-research-yiso/agents/openai.yaml": "8861736219758527c730c5e466a6e320c5fa3b4d872bfb4dc6e3f08cda735ab0",
-    "company-initial-research-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+    "company-initial-research-yiso/references/answer-style.md": "42c535ffccf16f7c4a1a9cc4cc664c48026a4c4944fedbddd15459169d1e26d7",
     "company-initial-research-yiso/scripts/compose_card.py": "5583131d03be22a4b69c183bd27f42a367e2640a59a00c82be95515f45ab14fa",
     "event-impact-yiso/SKILL.md": "2f3d7cc1c8897517f8211b9397ba10ad6492a3f41a819bf9ea2914bca617489f",
     "event-impact-yiso/agents/openai.yaml": "0939ab5f0646cf0e23a3016c74e70dd609a97745514d56a6468363f25b2f4065",
-    "event-impact-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+    "event-impact-yiso/references/answer-style.md": "42c535ffccf16f7c4a1a9cc4cc664c48026a4c4944fedbddd15459169d1e26d7",
     "fact-lookup-yiso/SKILL.md": "e74ef3b735fd6d9739bb595ed6ec1456f89930940b3bc8d11164bfe0531f8afb",
     "fact-lookup-yiso/agents/openai.yaml": "54da65ff02f861339e46658355914f601499d921978bf0379038953d04d72f5a",
-    "fact-lookup-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+    "fact-lookup-yiso/references/answer-style.md": "42c535ffccf16f7c4a1a9cc4cc664c48026a4c4944fedbddd15459169d1e26d7",
     "fact-lookup-yiso/references/native-retrieval.md": "d93063cb3664c11f3aeba5ab0957d9947adb328c9fc131d727fa01ddbd9f9e00",
-    "sellside-yiso/SKILL.md": "d6b4962f6cb785bce4faa9f79640033fe9ccfc3b0551532ae7428e63f288dfb5",
-    "sellside-yiso/references/sellside-table-layout.json": "2baf1016953cb948c0b71a2f7a6821d5e3e0873477b79185a0da1fd7977ca0f1",
-    "sellside-yiso/references/制表接口.md": "925c4512442d3ccb92f08f9ac7885579abe27e4005502f68a87f5698b8bc1812",
+    "sellside-yiso/SKILL.md": "737ef565486478f37bb7a82f5115775ba932b90c36422cb365463419189d709c",
+    "sellside-yiso/references/sellside-table-layout.json": "aa278443ab30a37fca48c09d8c02653ae6e92c1a1643996577f6460cd4b6eb06",
+    "sellside-yiso/references/制表接口.md": "2d9c6a6126c0e5966807d8267332b16c74a786cfd4c44762d4b90c9e22e06c6e",
     "sellside-yiso/scripts/compact_tp.py": "477d6368b50c4a4d0bb0f481a8b16af20c44f307e40f37bfc6c2d75ecba0789d",
-    "sellside-yiso/scripts/forecast_table.py": "07f7571957f8323fe2ae6f07baf19b5377d955b03087bac994a2ca1ba1e78cd0",
-    "sellside-yiso/scripts/yiso_typography.py": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351"
+    "sellside-yiso/scripts/forecast_table.py": "255a8e4c9fc34308ad6a35ac9eea250aff7804e225fd6ec3301a94afc4039357",
+    "sellside-yiso/scripts/yiso_typography.py": "fbc7675575b714927c858bbbcb37780815f9b5c83397af4f408c23f30af0f16e"
   },
-  "version": "v0.30-yiso.3",
+  "version": "v0.30-yiso.4",
   "source_revision": "v0.30",
   "source_adjustments": {
     "company-card-yiso/references/季度利润桑基图.md": {
       "upstream_sha256": "ea2322f48e936b4a26ba749a109667b32cabd0a43f0bd126d42a71ca0c4ceebc",
-      "reason": "Remove a redundant blank line at EOF; content unchanged."
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
     },
     "fact-lookup-yiso/SKILL.md": {
       "upstream_sha256": "8486e2d12f36df580af067a1d693caec3fd8322168d5722c896335b7378a6395",
@@ -46,15 +46,51 @@
     },
     "company-initial-research-yiso/SKILL.md": {
       "upstream_sha256": "4f37ff41d027c9bbc8838e6310d64b7887f598cc720bb6745c0a7d8e54c979f7",
-      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+      "reason": "Reuse native Public retrieval and preserve business data rules; delegate rendering and authorized font selection to the user Agent with optional client scripts."
     },
     "company-card-yiso/SKILL.md": {
       "upstream_sha256": "52a96dd365032c7eb9ba2e9b42ac8b1eee11c071c53cfeeaa4b43410bca2259f",
-      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+      "reason": "Reuse native Public retrieval and preserve business data rules; delegate rendering and authorized font selection to the user Agent with optional client scripts."
     },
     "sellside-yiso/SKILL.md": {
       "upstream_sha256": "5b9b3a8eafd955a932cee8f255995e50d67f894a876de09481057c76eca23881",
-      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+      "reason": "Reuse native Public retrieval and preserve business data rules; delegate rendering and authorized font selection to the user Agent with optional client scripts."
+    },
+    "company-card-yiso/references/快照口径.md": {
+      "upstream_sha256": "ff42156b8a53343f2cf647f172761adc1e7dbf134b46316ba3958d9fff659e8d",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "company-card-yiso/scripts/yiso_typography.py": {
+      "upstream_sha256": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351",
+      "reason": "Accept user-selected local font files without a provider family requirement; preserve legacy environment-variable inputs."
+    },
+    "company-initial-research-yiso/references/answer-style.md": {
+      "upstream_sha256": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "event-impact-yiso/references/answer-style.md": {
+      "upstream_sha256": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "fact-lookup-yiso/references/answer-style.md": {
+      "upstream_sha256": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "sellside-yiso/references/sellside-table-layout.json": {
+      "upstream_sha256": "2baf1016953cb948c0b71a2f7a6821d5e3e0873477b79185a0da1fd7977ca0f1",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "sellside-yiso/references/制表接口.md": {
+      "upstream_sha256": "925c4512442d3ccb92f08f9ac7885579abe27e4005502f68a87f5698b8bc1812",
+      "reason": "Delegate image generation and font choice to the user Agent; make bundled rendering an optional client implementation and remove fixed font-family requirements."
+    },
+    "sellside-yiso/scripts/forecast_table.py": {
+      "upstream_sha256": "07f7571957f8323fe2ae6f07baf19b5377d955b03087bac994a2ca1ba1e78cd0",
+      "reason": "Use user-selected font names or files for optional Word output, inheriting document typography when none are configured; preserve financial calculations."
+    },
+    "sellside-yiso/scripts/yiso_typography.py": {
+      "upstream_sha256": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351",
+      "reason": "Accept user-selected local font files without a provider family requirement; preserve legacy environment-variable inputs."
     }
   },
   "added_files": {
