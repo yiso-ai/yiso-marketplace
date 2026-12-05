@@ -21,7 +21,7 @@
     "fact-lookup-yiso/SKILL.md": "e74ef3b735fd6d9739bb595ed6ec1456f89930940b3bc8d11164bfe0531f8afb",
     "fact-lookup-yiso/agents/openai.yaml": "54da65ff02f861339e46658355914f601499d921978bf0379038953d04d72f5a",
     "fact-lookup-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
-    "fact-lookup-yiso/references/native-retrieval.md": "063223268116e294863d9bde7f913791b59bd66084aefb52b5bbbd924b623d87",
+    "fact-lookup-yiso/references/native-retrieval.md": "d93063cb3664c11f3aeba5ab0957d9947adb328c9fc131d727fa01ddbd9f9e00",
     "sellside-yiso/SKILL.md": "d6b4962f6cb785bce4faa9f79640033fe9ccfc3b0551532ae7428e63f288dfb5",
     "sellside-yiso/references/sellside-table-layout.json": "2baf1016953cb948c0b71a2f7a6821d5e3e0873477b79185a0da1fd7977ca0f1",
     "sellside-yiso/references/制表接口.md": "925c4512442d3ccb92f08f9ac7885579abe27e4005502f68a87f5698b8bc1812",
@@ -29,7 +29,7 @@
     "sellside-yiso/scripts/forecast_table.py": "07f7571957f8323fe2ae6f07baf19b5377d955b03087bac994a2ca1ba1e78cd0",
     "sellside-yiso/scripts/yiso_typography.py": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351"
   },
-  "version": "v0.30-yiso.2",
+  "version": "v0.30-yiso.3",
   "source_revision": "v0.30",
   "source_adjustments": {
     "company-card-yiso/references/季度利润桑基图.md": {
