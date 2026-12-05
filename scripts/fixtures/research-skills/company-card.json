@@ -1,0 +1,49 @@
+{
+  "context": {
+    "subject": "DEMO 合成软件公司",
+    "as_of": "2026-03-31",
+    "currency": "CNY",
+    "amount_unit": "人民币百万元",
+    "fiscal_year_end": "09-30",
+    "current_fy": "FY2026",
+    "latest_actual_period": "Q1 FY2026",
+    "period_start": "2025-10-01",
+    "period_end": "2025-12-31"
+  },
+  "title": "DEMO 合成软件公司｜业务与财务概览",
+  "sections": [
+    {
+      "heading": "业务与研究时点",
+      "paragraphs": [
+        "DEMO 合成软件公司向客户提供软件与服务，按合同收费。全部内容为公开合成评测数据。",
+        "研究时点2026-03-31；财年结日9月30日，当前为FY2026。最近已披露实际期为Q1 FY2026（2025-10-01至2025-12-31）。",
+        "除每股数据外，金额统一为人民币百万元；EPS和目标价为人民币元/股。合成收盘价400元、市值4,000百万元，对应估算股本10百万股。"
+      ]
+    },
+    {
+      "heading": "经营观察",
+      "bullets": [
+        "Q1 FY2026软件收入75、服务收入45，合计收入120；营业利润20、归母净利润16。",
+        "年度及实际季度按已披露数据列示，FY2027E与FY2028E为卖方预测，二者分别标明。"
+      ]
+    },
+    {
+      "heading": "卖方预测与目标价",
+      "paragraphs": [
+        "合成机构A的FY2027E EPS为4.87元，FY2028E EPS为5.80元，目标价450元。以下按相同主体、财年及人民币每股口径列示。"
+      ],
+      "after": "sellside"
+    },
+    {
+      "heading": "财务图表",
+      "paragraphs": [
+        "全部正文结束后，依次展示同一主体Q1 FY2026利润桑基图，以及截至2026-03-31的财务快照。此本地评测不验证真实材料或模型回答。"
+      ]
+    }
+  ],
+  "figures": {
+    "sellside": "card-forecast.png",
+    "sankey": "card-quarter.png",
+    "snapshot": "card-snapshot.png"
+  }
+}

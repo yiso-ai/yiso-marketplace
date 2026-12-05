@@ -1,0 +1,4 @@
+interface:
+  display_name: "分析事件与投资机会 yiso"
+  short_description: "针对已发生的事件或用户设定的假设，推演影响路径、相关公司和可观察的兑现信号。"
+  default_prompt: "请用 $event-impact-yiso 分析算力短缺再持续一年的影响。"

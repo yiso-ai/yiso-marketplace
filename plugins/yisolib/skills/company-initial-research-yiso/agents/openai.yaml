@@ -1,0 +1,4 @@
+interface:
+  display_name: "company initial research yiso"
+  short_description: "当用户希望快速了解一家公司的业务与投资逻辑时，生成一张完整图文公司卡片。"
+  default_prompt: "请用 $company-initial-research-yiso 帮我快速了解 Cloudflare，给我一张完整公司卡片。"

@@ -4,9 +4,9 @@
 
 ## 仓库用途
 
-可安装的 Claude Code / Codex 插件：把 `library` Skill、插件索引和静态安装引导页放在同一个 Git 仓库里。
+可安装的 Claude Code / Codex 插件：把本地归档、公共库起步和投研问答 Skill、插件索引和静态安装引导页放在同一个 Git 仓库里。
 
-仓库根目录是插件市场，`plugins/yisolib/` 是插件根目录，`site/` 是给人看的安装页面。没有构建步骤，也没有运行时依赖。
+仓库根目录是插件市场，`plugins/yisolib/` 是插件根目录，`site/` 是给人看的安装页面。插件没有构建步骤；本地脚本的 Python、Pillow 和字体要求见对应 Skill。
 
 > Claude Code 使用 `.claude-plugin` 清单，Codex 使用 `.codex-plugin` 和 `.agents/plugins` 市场清单，共用技能与远程服务地址；Codex 使用 `codex.mcp.json` 设置 120 秒启动/调用超时，Claude Code 使用 `.mcp.json`。其他 Agent 按自身官方文档加载技能和远程 HTTP MCP。
 
@@ -44,6 +44,7 @@ yiso-marketplace/
 │               ├── production/      # 本地归档依赖的固定运行模块
 │               ├── tests/           # 技能级回归与验收脚本
 │               └── openai.yaml      # OpenAI/Codex 元数据，Claude 不加载
+│           # 同级另含 yiso-quickstart，以及下述五项投研技能
 └── site/
     ├── index.html                   # 安装与使用说明
     ├── style.css
@@ -51,6 +52,42 @@ yiso-marketplace/
     ├── CNAME                        # GitHub Pages 自定义域名
     └── .nojekyll                    # 兼容静态托管，避免 Jekyll 处理
 ```
+
+## 投研技能开发集成（0.3.0-dev.1）
+
+此开发版本收录 v0.30 的五个公开 Skill，保留全部 27 个文件；只清理一份参考文档多余的末尾空行，文件清单记录集成后散列及这一处原版散列，技能逻辑未改。既有 `library` 与 `yiso-quickstart` 继续保留，插件共七个 Skill。管理员配置、后台规则和验收材料不在插件目录中。
+
+| Skill | 用途 |
+|---|---|
+| `fact-lookup-yiso` | 明确事实、指标与同口径序列 |
+| `company-initial-research-yiso` | 公司初步研究与单张图文公司卡 |
+| `event-impact-yiso` | 事件或假设情景的影响分析 |
+| `sellside-yiso` | 客户端卖方预测与目标价图 |
+| `company-card-yiso` | 客户端季度利润桑基图与财务快照 |
+
+三个业务入口由用户的 AI 取用材料并分析；两个制图 Skill 是公司研究的依赖。安装或复制时必须完整保留五个同级目录及 `scripts/`、`references/`、`agents/`，公司卡脚本会导入同级制图目录，不能只复制 `SKILL.md`。
+
+### 客户端依赖
+
+制图需要能执行本地脚本的客户端、Python 3.10+ 和 Pillow，以及微软雅黑和 Arial 的常规、粗体字体。四个字体文件可分别通过 `YISO_YAHEI_FONT`、`YISO_YAHEI_BOLD_FONT`、`YISO_ARIAL_FONT`、`YISO_ARIAL_BOLD_FONT` 指定。字体解析会验证实际家族，插件不附带字体，不会静默替换指定字体。只支持远程工具、不能运行本地脚本的客户端尚不能完成公司卡。
+
+### 评测与集成边界
+
+`scripts/research-skills-files.json` 记录五个公开目录的可信文件集合与散列。运行本地合成数据和渲染评测：
+
+```bash
+python -B scripts/evaluate-research-skills.py --output /tmp/yiso-research-evaluation
+```
+
+输出目录必须尚不存在。评测覆盖零值、缺值、负值、财务勾稽、无资料、非法输入，以及三图和整卡的 PNG、尺寸、顺序与重复检查。报告和图片不写入插件目录。
+
+原字体验收要求上述四个字体全部可用。仅测试布局时，可显式指定 `--layout-fonts` 后跟中文常规、中文粗体、英文常规、英文粗体的四个本机字体文件；此模式只在评测进程中使用替代字体，不改技能脚本，并在报告中将 `required_font_acceptance` 标为 `false`。布局测试通过不能代替原字体验收。
+
+2026-12-05 的本地评测使用 Python 3.12.16、Pillow 13.0.0：公开文件校验、合成数据与替代字体布局检查共 30 项通过，已打开同一主体、财期与币种的三图及整卡。原字体模式通过 16 项后因缺少所需字体停止。独立的固定材料行为评测完成了事实查询与事件分析；公司卡遇到资料与字体缺项时未伪造成品。Codex CLI 0.146.0 的原生 `plugin/read` 已从开发源码发现全部七个 Skill 和既有 MCP 连接；这不等于更新了用户已安装的插件或完成了登录后的业务调用。现有整卡换行还可能出现孤立的句末标点，留作后续版式改进。
+
+本次集成还没有完成真实普通账号的新会话验收。五项技能依赖服务端 `yiso_research_materials`；当前工作区核对时，该接口及其 Public 只读材料响应、用户/会话绑定和服务端输出检查尚未实现。原有原生检索工具不能直接冒充这一接口。完整公司卡还需可核实的同一主体、财期、币种、行情、机构预测与季度财务材料。
+
+这次是客户端源码的开发版集成，不代表材料服务已接通或该业务流程已上线；发布前需补齐材料服务，并用普通账号在实际目标客户端完成取数、三图生成、整卡打开和权限边界验收。服务端代码与受限规则应在对应服务仓库维护。
 
 ## 发布安装页
 

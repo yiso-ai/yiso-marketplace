@@ -1,0 +1,52 @@
+{
+  "ticker": "示例公司",
+  "unit": "人民币百万元",
+  "asOf": "2026-03-31",
+  "sources": "合成年度及单季合并报表、分部附注；逐项对应本次材料的期间与字段。",
+  "periods": [
+    {
+      "label": "FY2025",
+      "kind": "annual",
+      "end": "2025-09-30",
+      "status": "actual"
+    },
+    {
+      "label": "Q1 FY2026",
+      "kind": "quarter",
+      "end": "2025-12-31",
+      "status": "actual"
+    }
+  ],
+  "metrics": {
+    "revenue": [
+      440,
+      120
+    ],
+    "ocf": [
+      90,
+      30
+    ],
+    "total_capex": [
+      -20,
+      -8
+    ]
+  },
+  "business_rows": [
+    {
+      "label": "软件收入",
+      "values": [
+        275,
+        75
+      ],
+      "format": "amount"
+    },
+    {
+      "label": "服务收入",
+      "values": [
+        165,
+        45
+      ],
+      "format": "amount"
+    }
+  ]
+}

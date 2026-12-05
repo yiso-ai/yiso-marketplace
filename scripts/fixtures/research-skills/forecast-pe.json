@@ -1,0 +1,43 @@
+{
+  "ticker": "示例甲",
+  "current_fy": "FY27Jul",
+  "valuation_basis": "PE",
+  "years": [
+    "FY28JulE",
+    "FY29JulE"
+  ],
+  "eps_ccy": "USD",
+  "tp_currency": "USD",
+  "rows": [
+    {
+      "source": "机构 A",
+      "prior_eps1": "4.88",
+      "eps1": "4.87",
+      "eps2": "5.80",
+      "prior_tp": 400,
+      "tp": 450,
+      "rating": "买入",
+      "report_date": "2026-11-19"
+    },
+    {
+      "source": "机构 B",
+      "prior_eps1": "4.10",
+      "eps1": "4.10",
+      "prior_eps2": "5.60",
+      "eps2": "5.25",
+      "prior_tp": 380,
+      "tp": 380,
+      "rating": "增持",
+      "report_date": "2026-11-18"
+    },
+    {
+      "source": "机构 C",
+      "prior_eps1": 0,
+      "eps1": "-0.20",
+      "prior_eps2": "5.20",
+      "prior_tp": 365,
+      "rating": "中性",
+      "report_date": "2026-11-18"
+    }
+  ]
+}

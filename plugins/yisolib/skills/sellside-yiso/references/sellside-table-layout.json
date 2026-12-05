@@ -1,0 +1,74 @@
+{
+  "title": "{TICKER} 卖方预测与目标价",
+  "forecast_periods": {
+    "offsets": [
+      1,
+      2
+    ],
+    "anchor": "current_company_fiscal_year_at_cutoff"
+  },
+  "columns": {
+    "PE": [
+      "预测来源",
+      "{FY1} EPS",
+      "{FY2} EPS",
+      "评级",
+      "目标价",
+      "{FY2} P/E",
+      "本次研报日期"
+    ],
+    "PS": [
+      "预测来源",
+      "{FY1} 收入（{UNIT}）",
+      "{FY2} 收入（{UNIT}）",
+      "评级",
+      "目标价",
+      "{FY2} P/S",
+      "本次研报日期"
+    ]
+  },
+  "style": {
+    "font": "Arial",
+    "east_asian_font": "Microsoft YaHei",
+    "body_pt": 10,
+    "title_fill": "#161474",
+    "header_fill": "#312EA7",
+    "header_text": "#FFFFFF",
+    "background": "#FFFFFF",
+    "label": "#000000",
+    "section_rule": "#312EA7",
+    "label_alignment": "left",
+    "number_alignment": "right",
+    "dpi": 300,
+    "canvas_width_px": 2738,
+    "max_column_gap_px": 185,
+    "outer_margin_px": 26,
+    "title_height_px": 95,
+    "header_height_px": 78,
+    "data_row_height_px": 75,
+    "note_pt": 9
+  },
+  "english": {
+    "title": "{TICKER} Sell-Side Estimates and Price Targets",
+    "columns": {
+      "PE": [
+        "Source",
+        "{FY1} EPS",
+        "{FY2} EPS",
+        "Rating",
+        "Price target",
+        "{FY2} P/E",
+        "Report date"
+      ],
+      "PS": [
+        "Source",
+        "{FY1} Revenue ({UNIT})",
+        "{FY2} Revenue ({UNIT})",
+        "Rating",
+        "Price target",
+        "{FY2} P/S",
+        "Report date"
+      ]
+    }
+  }
+}

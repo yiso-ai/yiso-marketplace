@@ -1,0 +1,4 @@
+interface:
+  display_name: "查事实与指标 yiso"
+  short_description: "查询指定公司、产品或行业的明确事实、单个经营指标或同口径时间序列。"
+  default_prompt: "请用 $fact-lookup-yiso 查询我指定的公司指标。"
