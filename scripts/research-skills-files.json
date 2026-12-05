@@ -1,6 +1,6 @@
 {
   "files": {
-    "company-card-yiso/SKILL.md": "52a96dd365032c7eb9ba2e9b42ac8b1eee11c071c53cfeeaa4b43410bca2259f",
+    "company-card-yiso/SKILL.md": "48dda7219dc84be290fa4a7bca8917d95e27fe1754eddd3f8890b9ae180c21e9",
     "company-card-yiso/references/季度利润桑基图.md": "de676f59396956be753bdfd3b96c189af22ac69028fa26f7963cb6774f48b455",
     "company-card-yiso/references/快照口径.md": "ff42156b8a53343f2cf647f172761adc1e7dbf134b46316ba3958d9fff659e8d",
     "company-card-yiso/references/财务指标模板.json": "86c4be7b0d5b620375068d2694bdcc476d925984e018cfb114d9f1ea7a1c53c4",
@@ -11,29 +11,55 @@
     "company-card-yiso/scripts/render_snapshot.py": "02004d8f20549d1a70ffe84412cfdb9fbbb7c178b3c502886a61769b654453ed",
     "company-card-yiso/scripts/sankey_amounts.py": "85cfae7af0690d6054018897c40bcb22202552cc49adbd693cdef91e6c7c7daf",
     "company-card-yiso/scripts/yiso_typography.py": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351",
-    "company-initial-research-yiso/SKILL.md": "4f37ff41d027c9bbc8838e6310d64b7887f598cc720bb6745c0a7d8e54c979f7",
+    "company-initial-research-yiso/SKILL.md": "6df3f1d069b585849a12c21379d09b92989731125a01075557f1b48f2e83c63a",
     "company-initial-research-yiso/agents/openai.yaml": "8861736219758527c730c5e466a6e320c5fa3b4d872bfb4dc6e3f08cda735ab0",
     "company-initial-research-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
     "company-initial-research-yiso/scripts/compose_card.py": "5583131d03be22a4b69c183bd27f42a367e2640a59a00c82be95515f45ab14fa",
-    "event-impact-yiso/SKILL.md": "e574968f4521890170aa71db34a445026ec6bf332a497bc435e4d88a94aaf0ab",
+    "event-impact-yiso/SKILL.md": "2f3d7cc1c8897517f8211b9397ba10ad6492a3f41a819bf9ea2914bca617489f",
     "event-impact-yiso/agents/openai.yaml": "0939ab5f0646cf0e23a3016c74e70dd609a97745514d56a6468363f25b2f4065",
     "event-impact-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
-    "fact-lookup-yiso/SKILL.md": "8486e2d12f36df580af067a1d693caec3fd8322168d5722c896335b7378a6395",
+    "fact-lookup-yiso/SKILL.md": "e74ef3b735fd6d9739bb595ed6ec1456f89930940b3bc8d11164bfe0531f8afb",
     "fact-lookup-yiso/agents/openai.yaml": "54da65ff02f861339e46658355914f601499d921978bf0379038953d04d72f5a",
     "fact-lookup-yiso/references/answer-style.md": "47131dc24443a72fd710dcddc43f681caea3eb843cb19b2b17cf21464892d9a8",
-    "sellside-yiso/SKILL.md": "5b9b3a8eafd955a932cee8f255995e50d67f894a876de09481057c76eca23881",
+    "fact-lookup-yiso/references/native-retrieval.md": "063223268116e294863d9bde7f913791b59bd66084aefb52b5bbbd924b623d87",
+    "sellside-yiso/SKILL.md": "d6b4962f6cb785bce4faa9f79640033fe9ccfc3b0551532ae7428e63f288dfb5",
     "sellside-yiso/references/sellside-table-layout.json": "2baf1016953cb948c0b71a2f7a6821d5e3e0873477b79185a0da1fd7977ca0f1",
     "sellside-yiso/references/制表接口.md": "925c4512442d3ccb92f08f9ac7885579abe27e4005502f68a87f5698b8bc1812",
     "sellside-yiso/scripts/compact_tp.py": "477d6368b50c4a4d0bb0f481a8b16af20c44f307e40f37bfc6c2d75ecba0789d",
     "sellside-yiso/scripts/forecast_table.py": "07f7571957f8323fe2ae6f07baf19b5377d955b03087bac994a2ca1ba1e78cd0",
     "sellside-yiso/scripts/yiso_typography.py": "de30accd9fb00fad83ce5c877760f8e4f39ecdae9fc77273cfa791c1d4adb351"
   },
-  "version": "v0.30-yiso.1",
+  "version": "v0.30-yiso.2",
   "source_revision": "v0.30",
   "source_adjustments": {
     "company-card-yiso/references/季度利润桑基图.md": {
       "upstream_sha256": "ea2322f48e936b4a26ba749a109667b32cabd0a43f0bd126d42a71ca0c4ceebc",
       "reason": "Remove a redundant blank line at EOF; content unchanged."
+    },
+    "fact-lookup-yiso/SKILL.md": {
+      "upstream_sha256": "8486e2d12f36df580af067a1d693caec3fd8322168d5722c896335b7378a6395",
+      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+    },
+    "event-impact-yiso/SKILL.md": {
+      "upstream_sha256": "e574968f4521890170aa71db34a445026ec6bf332a497bc435e4d88a94aaf0ab",
+      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+    },
+    "company-initial-research-yiso/SKILL.md": {
+      "upstream_sha256": "4f37ff41d027c9bbc8838e6310d64b7887f598cc720bb6745c0a7d8e54c979f7",
+      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+    },
+    "company-card-yiso/SKILL.md": {
+      "upstream_sha256": "52a96dd365032c7eb9ba2e9b42ac8b1eee11c071c53cfeeaa4b43410bca2259f",
+      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+    },
+    "sellside-yiso/SKILL.md": {
+      "upstream_sha256": "5b9b3a8eafd955a932cee8f255995e50d67f894a876de09481057c76eca23881",
+      "reason": "Replace the unavailable named materials API dependency with the shared native Public retrieval reference; preserve the business and rendering requirements."
+    }
+  },
+  "added_files": {
+    "fact-lookup-yiso/references/native-retrieval.md": {
+      "reason": "Share the discovered native Public retrieval workflow, evidence follow-up and error/time boundaries across all five skills."
     }
   }
 }

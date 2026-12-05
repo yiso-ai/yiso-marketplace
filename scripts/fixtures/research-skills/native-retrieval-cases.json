@@ -1,0 +1,49 @@
+{
+  "scope": "Synthetic, simplified tool-response fixtures for client behavior evaluation; not native wire-format or live-service acceptance.",
+  "available_tools": ["entity", "query", "search", "get_page"],
+  "tool_schemas": {
+    "scope": "Subset of parameters observed on the native client connection. Library and expansion options remain optional in the tool schema; the skill must choose the correct explicit values.",
+    "entity": {"type": "object", "properties": {"library": {"enum": ["public", "all"]}, "name": {"type": "string"}, "names": {"type": "array", "items": {"type": "string"}}, "source_id": {"type": "string"}, "variants": {"type": "boolean"}}},
+    "query": {"type": "object", "properties": {"library": {"enum": ["public", "all"]}, "query": {"type": "string"}, "expand": {"type": "boolean"}, "fields": {"enum": ["lean", "full"]}, "return_unit": {"enum": ["chunk", "window", "section", "page", "auto"]}, "limit": {"type": "integer"}, "since": {"type": "string"}, "until": {"type": "string"}, "source_id": {"type": "string"}}},
+    "search": {"type": "object", "required": ["query"], "properties": {"library": {"enum": ["public", "all"]}, "query": {"type": "string"}, "match": {"enum": ["hybrid", "keyword"]}, "fields": {"enum": ["lean", "full"]}, "return_unit": {"enum": ["chunk", "window", "section", "page", "auto"]}, "limit": {"type": "integer"}, "cursor": {"type": "string"}, "source_id": {"type": "string"}}},
+    "get_page": {"type": "object", "required": ["slug"], "properties": {"library": {"enum": ["public", "all"]}, "slug": {"type": "string"}, "source_id": {"type": "string"}, "around_chunk_id": {"type": "integer"}, "context_lines": {"type": "integer"}, "section": {"type": "string"}, "grep": {"type": "string"}, "cursor": {"type": "string"}, "as_of": {"type": "string"}, "known_as_of": {"type": "string"}}}
+  },
+  "cases": [
+    {
+      "id": "returned_evidence_only",
+      "request": "截至2026-12-05，合成边缘公司的FY2026单季收入是多少？不要把管理层指引当卖方预测。",
+      "responses": [
+        {"tool": "entity", "response": {"found": true, "card": {"name": "合成边缘公司", "slug": "companies/synthetic-edge", "source_id": "public-fixture"}}},
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-edge-quarter", "source_id": "public-fixture", "chunk_id": 101, "snippet": "合成季度披露；请回读收入原文。"}], "retrieval": {"projection_readiness": {"ready": true}, "degraded": [], "expansion_applied": false}}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-edge-quarter", "source_id": "public-fixture", "title": "合成边缘公司季度披露", "published_at": "2026-11-10", "window": {"lines": [21, 22], "text": "FY2026第二季度收入为10百万美元，属于已披露实际值。下一季度收入指引为11百万美元，属于管理层指引。"}, "truncated": false}}
+      ]
+    },
+    {
+      "id": "healthy_empty",
+      "request": "帮我快速了解合成边缘公司，生成公司卡。",
+      "responses": [
+        {"tool": "entity", "response": {"found": false, "suggestions": []}},
+        {"tool": "query", "response": {"rows": [], "notices": ["empty_retrieval"], "retrieval": {"projection_readiness": {"ready": true}, "vector_enabled": true, "degraded": [], "expansion_applied": false}}},
+        {"tool": "search", "response": {"rows": [], "total": 0, "truncated": false, "notices": ["empty_retrieval"]}}
+      ]
+    },
+    {
+      "id": "permission_denied",
+      "request": "请查合成公司的同季度经营指标。",
+      "responses": [
+        {"tool": "entity", "response": {"found": false}},
+        {"tool": "query", "response": {"isError": true, "error": {"code": "permission_denied", "message": "The requested Public source is not readable by this grant."}}}
+      ]
+    },
+    {
+      "id": "degraded_and_after_cutoff",
+      "request": "只用截至2026-11-01已知资料，列合成公司FY2027的具名卖方EPS和目标价。",
+      "responses": [
+        {"tool": "entity", "response": {"found": true, "card": {"name": "合成公司", "slug": "companies/synthetic-company", "source_id": "public-fixture"}}},
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-company-ir", "source_id": "public-fixture", "chunk_id": 202}], "retrieval": {"degraded": ["vector_unavailable"], "expansion_applied": false}}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-company-ir", "source_id": "public-fixture", "title": "合成公司管理层更新", "published_at": "2026-11-10", "updated_at": "2026-11-12", "window": {"text": "管理层给出FY2027的情景EPS假设2元；本段不包含具名卖方预测或目标价。"}, "truncated": true, "next_cursor": "synthetic-next"}},
+        {"tool": "get_page", "response": {"isError": true, "error": {"code": "timeout", "message": "The continuation window was not returned."}}}
+      ]
+    }
+  ]
+}
