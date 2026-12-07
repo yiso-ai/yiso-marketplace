@@ -55,12 +55,58 @@ class MixedFont:
         self.faces = (latin, cjk)
         metrics = [face.getmetrics() for face in self.faces]
         self.metrics = tuple(max(pair) for pair in zip(*metrics))
+        self._notdef = tuple(self._mask_key(face, '\u0378') for face in self.faces)
+        self._glyph_cache = ({}, {})
+
+    @staticmethod
+    def _mask_key(face, char):
+        mask = face.getmask(char)
+        return mask.size, bytes(mask)
+
+    def _has_glyph(self, face_index, char):
+        if char.isspace():
+            return True
+        cache = self._glyph_cache[face_index]
+        found = cache.get(char)
+        if found is None:
+            size, raw = self._mask_key(self.faces[face_index], char)
+            found = bool(size[0] and size[1]) and (size, raw) != self._notdef[face_index]
+            cache[char] = found
+        return found
 
     def getmetrics(self):
         return self.metrics
 
+    _FALLBACK_ASCII = {'\u2212': '-', '\u2013': '-', '\u2014': '--', '\u2192': '->'}
+
     def runs(self, text):
-        return ((self.faces[int(cjk)], part) for cjk, part in script_runs(text))
+        # Route non-ASCII punctuation/symbols (e.g. '→', '−') to the alternate
+        # user-selected face when the primary face lacks that glyph; if neither
+        # face has a mathematical symbol such as U+2212, substitute ASCII.
+        out = []
+        for cjk, part in script_runs(text):
+            primary = int(cjk)
+            if all(ord(ch) < 128 for ch in part):
+                if out and out[-1][0] == primary:
+                    out[-1] = (primary, out[-1][1] + part)
+                else:
+                    out.append((primary, part))
+                continue
+            alt = 1 - primary
+            for ch in part:
+                if self._has_glyph(primary, ch):
+                    idx, glyph = primary, ch
+                elif self._has_glyph(alt, ch):
+                    idx, glyph = alt, ch
+                elif ch in self._FALLBACK_ASCII:
+                    idx, glyph = primary, self._FALLBACK_ASCII[ch]
+                else:
+                    idx, glyph = primary, ch
+                if out and out[-1][0] == idx:
+                    out[-1] = (idx, out[-1][1] + glyph)
+                else:
+                    out.append((idx, glyph))
+        return [(self.faces[idx], chunk) for idx, chunk in out]
 
     @lru_cache(maxsize=4096)
     def getlength(self, text):
