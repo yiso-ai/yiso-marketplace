@@ -1,6 +1,6 @@
 """Check real Codex plugin MCP registration without running a model or copying tokens.
 
-Install this marketplace's yisolib plugin first. Python >=3.11 and a current
+Install this marketplace's yisolib plugin first. Python >=3.9 and a current
 Codex supporting app-server plugin APIs are required. Existing config is only
 read; all disabling/enabling overrides belong to this temporary process.
 """
@@ -8,19 +8,42 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
+
+
+def _load_top_sections(text):
+    if tomllib is not None:
+        parsed = tomllib.loads(text)
+        return list(parsed.get('mcp_servers', {})), list(parsed.get('plugins', {}))
+    mcp_servers, plugins = set(), set()
+    for raw_line in text.splitlines():
+        line = raw_line.split('#', 1)[0].strip()
+        if not line.startswith('[') or not line.endswith(']') or line.startswith('[['):
+            continue
+        header = line[1:-1].strip()
+        for prefix, bucket in (('mcp_servers.', mcp_servers), ('plugins.', plugins)):
+            if header.startswith(prefix):
+                rest = header[len(prefix):].strip()
+                m = re.match(r'^"([^"]+)"|^([A-Za-z0-9_@.-]+)', rest)
+                if m:
+                    bucket.add(m.group(1) or m.group(2))
+    return sorted(mcp_servers), sorted(plugins)
 
 
 def check(codex, marketplace):
     home = Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex')))
-    config = tomllib.loads((home / 'config.toml').read_text())
+    mcp_names, plugin_names = _load_top_sections((home / 'config.toml').read_text())
     args = [codex]
-    for name in config.get('mcp_servers', {}):
+    for name in mcp_names:
         args += ['-c', 'mcp_servers.' + name + '.enabled=false']
     plugin_id = 'yisolib@yiso-marketplace'
-    for name in config.get('plugins', {}):
+    for name in plugin_names:
         args += ['-c', 'plugins.' + name + '.enabled=' + str(name == plugin_id).lower()]
     args += ['-c', 'plugins.' + plugin_id + '.enabled=true', 'app-server', '--stdio']
     with tempfile.TemporaryFile(mode='w+') as errors:

@@ -1,6 +1,6 @@
 {
   "name": "yisolib",
-  "description": "读取本地投研资料，拆分研究事项，保留出处与证据，并归档到 Library。",
+  "description": "整理本地投研资料归档，并连接 Yiso MCP 查询公共投研资料、事实指标、事件影响与公司研究。",
   "version": "0.3.0-dev.6",
   "author": {
     "name": "Yiso"
@@ -8,9 +8,10 @@
   "keywords": [
     "投研归档",
     "本地资料",
+    "公共投研",
+    "公司研究",
     "研究 Memo",
-    "Word 增量",
-    "申万行业",
+    "Yiso MCP",
     "Claude Code"
   ]
 }
