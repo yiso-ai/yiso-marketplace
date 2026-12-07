@@ -1,0 +1,137 @@
+{
+  "company": "DEMO 合成软件公司",
+  "period": "Q1 FY2026",
+  "period_start": "2025-10-01",
+  "period_end": "2025-12-31",
+  "unit": "人民币百万元",
+  "basis": "企业会计准则",
+  "net_scope": "parent",
+  "sources": {
+    "IS": "合成单季合并利润表，收入和费用字段",
+    "SEG": "合成分部附注，分部收入字段"
+  },
+  "revenue": {
+    "label": "营业收入",
+    "amount": 120,
+    "source": "IS"
+  },
+  "segments": {
+    "basis": "external",
+    "coverage": "complete",
+    "rows": [
+      {
+        "label": "软件",
+        "amount": 75,
+        "source": "SEG"
+      },
+      {
+        "label": "服务",
+        "amount": 45,
+        "source": "SEG"
+      }
+    ]
+  },
+  "segment_metrics": [
+    {
+      "segment": "软件",
+      "label": "管理层口径分部利润",
+      "amount": 24,
+      "source": "SEG"
+    },
+    {
+      "segment": "服务",
+      "label": "管理层口径分部利润",
+      "amount": 9,
+      "source": "SEG"
+    }
+  ],
+  "stages": [
+    {
+      "type": "subtotal",
+      "changes": [
+        {
+          "label": "营业成本",
+          "amount": -60,
+          "source": "IS"
+        }
+      ],
+      "result": {
+        "label": "毛利润",
+        "amount": 60,
+        "source": "IS"
+      }
+    },
+    {
+      "type": "subtotal",
+      "role": "operating",
+      "changes": [
+        {
+          "label": "研发费用",
+          "amount": -16,
+          "source": "IS"
+        },
+        {
+          "label": "销售及管理费用",
+          "amount": -24,
+          "source": "IS"
+        }
+      ],
+      "result": {
+        "label": "营业利润",
+        "amount": 20,
+        "source": "IS"
+      }
+    },
+    {
+      "type": "subtotal",
+      "role": "pretax",
+      "changes": [
+        {
+          "label": "利息及其他净收益",
+          "amount": 2,
+          "source": "IS"
+        }
+      ],
+      "result": {
+        "label": "税前利润",
+        "amount": 22,
+        "source": "IS"
+      }
+    },
+    {
+      "type": "subtotal",
+      "changes": [
+        {
+          "label": "所得税费用",
+          "amount": -5,
+          "source": "IS"
+        }
+      ],
+      "result": {
+        "label": "合并净利润",
+        "amount": 17,
+        "source": "IS"
+      }
+    },
+    {
+      "type": "net",
+      "changes": [
+        {
+          "label": "少数股东应占利润",
+          "amount": -1,
+          "source": "IS"
+        }
+      ],
+      "result": {
+        "label": "归母净利润",
+        "amount": 16,
+        "source": "IS"
+      }
+    }
+  ],
+  "as_of": "2026-03-31",
+  "currency": "CNY",
+  "notes": [
+    "研究截至2026-03-31；最近已披露实际季度为Q1 FY2026，财年结日为9月30日。"
+  ]
+}

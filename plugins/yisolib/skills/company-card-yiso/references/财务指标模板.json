@@ -1,0 +1,83 @@
+{
+  "incomeStatementUnitSuffix": "\\s*\\(\\s*(?:%|[$€£¥](?:bn|mm|mn|m|k)?|(?:usd|rmb|cny|hkd|eur|gbp)(?:[/ ](?:share|shares|千股|万股|股|bn|mm|mn|m|k))?|(?:(?:美|港|欧)元|美分|元|人民币)(?:[/每]?股)?|(?:十亿|百万|亿|万|千)(?:美元|港元|元|股)|(?:millions?|thousands?|billions?)(?: of shares)?|shares?(?: in millions)?|cents?(?: per share)?|per share|bps)\\s*\\)$",
+  "incomeStatementLayout": [
+    {"role":"retired","pattern":"^(?:(?:adjusted|adj\\.?|non[- ]gaap|reported|gaap|ifrs) )?incremental (?:(?:(?:adjusted|non[- ]gaap) )?(?:gross|operating|net)(?: profit| income)? )?margin(?: \\((?:gaap|non[- ]gaap|adjusted)\\))?$"},
+    {"role":"retired","pattern":"^(?:(?:法定|经调整|调整后|非公认会计准则|non[- ]gaap|gaap)\\s*)?增量(?:调整后)?(?:毛利|毛利润|营业利润|经营利润|营运利润|净利|净利润|利润)率$"},
+    {"role":"consensus","pattern":"^(?:一致预期|市场一致预期|consensus)(?:\\s*\\d{8})?$"},
+    {"role":"growth","pattern":"^(?:(?:yoy|qoq)(?: growth| growth rate)?|(?:year[- ]over[- ]year|quarter[- ]over[- ]quarter) growth|同比(?:增速|增长率?|变动)?|环比(?:增速|增长率?|变动)?)$"},
+    {"role":"expense_total","pattern":"^(?:(?:adjusted|non[- ]gaap|reported|gaap) |(?:法定|调整后|经调整)\\s*)?(?:total (?:operating expenses?|opex)|operating expenses?(?:,? total)?|opex|(?:营业|经营|运营)(?:费用|开支)(?:合计|总额)?)$"},
+    {"role":"expense_detail","pattern":"^(?:(?:adjusted|non[- ]gaap|reported|gaap) |(?:法定|调整后|经调整)\\s*)?(?:sales (?:and |& )?marketing(?: expenses?)?|research (?:and |& )?development(?: expenses?)?|general (?:and |& )?administrati(?:ve|on)(?: expenses?)?|restructuring(?: and other)?(?: costs?| charges?| expenses?)?|r&d|sg&a|销售(?:及营销|和营销|与营销|与市场推广)?费用|(?:研究(?:及|和|与)开发|研发|管理|一般及行政|一般和行政|一般与行政|行政及一般|市场营销|重组及其他|重组)费用)$"},
+    {"role":"main","pattern":"^(?:(?:adjusted|non[- ]gaap|reported|gaap) )?(?:(?:total|net) (?:revenues?|sales)|(?:income|loss) from operations|(?:operating|net|pretax) (?:income|profit|loss) ?\\((?:income|profit|loss)\\)|(?:profit|loss) before tax|weighted[- ]average (?:basic|diluted) shares(?: outstanding)?)$"},
+    {"role":"component","pattern":"^(?:.*(?:利润|盈利|收益)调整(?:额|项)|(?:operating income|net income|gross profit) adjustments?)$"},
+    {"role":"detail","pattern":"^(?:.*(?:毛利率|净利率|利润率)|(?:(?:adjusted|non[- ]gaap|gaap|reported) )?(?:gross|net|operating)(?: profit| income)? margin|(?:收入|营收|营业收入|净收入|毛利|经营利润|营业利润|净利润|每股收益)(?:同比|环比)(?:增长率?|增速)?|(?:revenue|sales|net income|eps) (?:growth(?: rate)?|yoy|qoq)(?: yoy| qoq| growth)?|回购股数占比|repurchased share ratio)$"},
+    {"role":"main","pattern":"^(?:(?:adjusted|non[- ]gaap|reported|gaap) )?(?:revenue|revenues|net revenue|sales revenue|cost of (?:revenue|revenues|sales|goods sold)|gross (?:profit|loss)|operating (?:income|profit|loss)|non[- ]?operating (?:income|loss)|pretax income|income before (?:income )?tax(?:es)?|income tax(?:es| expense| benefit)?|consolidated net income|noncontrolling income|net (?:income|profit|loss)|(?:weighted[- ]average )?(?:basic|diluted) shares(?: outstanding)?|(?:basic |diluted )?(?:eps|earnings per share)|cash dividends|share repurchases|shares repurchased)$"},
+    {"role":"main","pattern":"^(?:(?:法定|调整后|经调整|非公认会计准则|GAAP|non[- ]gaap)\\s*)?(?:营业收入|营收|净收入|销售收入|营业成本|销售成本|毛利(?:润|损)?|(?:经营|营业)(?:利润|损益|亏损)|非经营净收益[/／]损失|(?:营业外|非经营)(?:净收益|净损益|收入|支出)|税前(?:利润|收益|亏损)|所得税(?:费用|收益)?|(?:合并|归母)?净(?:利润|亏损)|少数股东损益|(?:加权平均)?(?:基本|稀释|摊薄)股数|(?:基本|摊薄|稀释)\\s*(?:EPS|每股收益)|每股收益|现金分红|股份回购金额|回购股数)(?:\\s*\\((?:亏损|损失)\\))?$"}
+  ],
+  "sections": [
+    {
+      "id": "IS",
+      "label": "利润表",
+      "rows": [
+        {"id":"revenue","label":"营业收入","format":"amount","bold":true},
+        {"id":"cost_of_revenue","label":"营业成本","format":"amount"},
+        {"id":"gross_profit","label":"毛利润","format":"amount","bold":true},
+        {"id":"gross_margin","label":"毛利率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"operating_expenses","label":"营业费用","format":"amount","optional":true},
+        {"id":"sales_marketing","label":"销售及营销费用","aliases":["销售费用","营销费用","销售和营销费用","销售与营销费用","Sales and marketing","Sales & marketing","Sales and marketing expenses"],"format":"amount","optional":true},
+        {"id":"research_development","label":"研发费用","aliases":["研究及开发费用","研究与开发费用","Research and development","Research & development","Research and development expenses","R&D"],"format":"amount","optional":true},
+        {"id":"general_administrative","label":"一般及行政费用","aliases":["管理费用","一般和行政费用","General and administrative","General & administrative","General and administrative expenses"],"format":"amount","optional":true},
+        {"id":"restructuring","label":"重组费用","aliases":["重组及其他费用","Restructuring","Restructuring and other","Restructuring costs"],"format":"amount","optional":true},
+        {"id":"operating_income","label":"营业利润","format":"amount","bold":true},
+        {"id":"operating_margin","label":"营业利润率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"nonoperating_income","label":"非经营净收益／损失","format":"amount","optional":true},
+        {"id":"pretax_income","label":"税前利润","format":"amount"},
+        {"id":"income_tax","label":"所得税费用","format":"amount","optional":true},
+        {"id":"consolidated_net_income","label":"合并净利润","format":"amount","optional":true},
+        {"id":"noncontrolling_income","label":"少数股东损益","format":"amount","optional":true},
+        {"id":"net_income","label":"归母净利润","format":"amount","bold":true},
+        {"id":"net_margin","label":"净利率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"diluted_shares","label":"加权平均摊薄股数","format":"amount"},
+        {"id":"diluted_eps","label":"摊薄 EPS","format":"eps","bold":true},
+        {"id":"adjusted_gross_profit","label":"调整后毛利润","format":"amount","optional":true},
+        {"id":"adjusted_gross_margin","label":"调整后毛利率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"adjusted_operating_income","label":"调整后营业利润","format":"amount","optional":true},
+        {"id":"adjusted_operating_margin","label":"调整后营业利润率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"adjusted_net_income","label":"调整后归母净利润","format":"amount","optional":true},
+        {"id":"adjusted_net_margin","label":"调整后净利率","format":"percent","indentLevel":1,"optional":true},
+        {"id":"adjusted_diluted_shares","label":"调整后加权平均摊薄股数","format":"amount","optional":true},
+        {"id":"adjusted_diluted_eps","label":"调整后摊薄 EPS","format":"eps","bold":true,"optional":true},
+        {"id":"cash_dividends","label":"现金分红","format":"amount","optional":true},
+        {"id":"share_repurchases","label":"股份回购金额","format":"amount","optional":true},
+        {"id":"shares_repurchased","label":"回购股数","format":"amount","optional":true},
+        {"id":"repurchased_share_ratio","label":"回购股数占比","format":"percent","indentLevel":1,"optional":true}
+      ]
+    },
+    {"id":"Business Breakdown","label":"业务拆分","rows":[]},
+    {
+      "id": "Key Financials",
+      "label": "关键财务指标",
+      "rows": [
+        {"id":"ocf","label":"经营现金流（OCF）","format":"amount"},
+        {"id":"total_capex","label":"资本开支（CapEx）","format":"amount"},
+        {"id":"fcf","label":"自由现金流（FCF）","format":"amount","bold":true},
+        {"id":"cash_equivalents","label":"现金及现金等价物","format":"amount"},
+        {"id":"debt","label":"有息债务","format":"amount"},
+        {"id":"net_cash","label":"净现金（净债务）","format":"amount","bold":true},
+        {"id":"equity","label":"股东权益","format":"amount"},
+        {"id":"net_cash_equity","label":"净现金占权益比","format":"percent"},
+        {"id":"assets","label":"总资产","format":"amount"},
+        {"id":"roe","label":"ROE","format":"percent","bold":true},
+        {"id":"npm","label":"净利率","format":"percent","indentLevel":1},
+        {"id":"asset_turnover","label":"资产周转率","format":"multiple","indentLevel":1},
+        {"id":"leverage","label":"财务杠杆","format":"multiple","indentLevel":1},
+        {"id":"roe_annualized","label":"年化 ROE","format":"percent","bold":true},
+        {"id":"inventory","label":"存货","format":"amount"},
+        {"id":"trade_receivables","label":"贸易应收","format":"amount"},
+        {"id":"trade_payables","label":"贸易应付","format":"amount"},
+        {"id":"dio","label":"DIO","format":"days"},
+        {"id":"dso","label":"DSO","format":"days"},
+        {"id":"dpo","label":"DPO","format":"days"}
+      ]
+    }
+  ]
+}

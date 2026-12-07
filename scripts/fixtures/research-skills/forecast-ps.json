@@ -1,0 +1,45 @@
+{
+  "ticker": "示例乙",
+  "current_fy": "FY27Jul",
+  "valuation_basis": "PS",
+  "revenue_unit": "USD 百万元",
+  "tp_currency": "USD",
+  "rows": [
+    {
+      "source": "机构 A",
+      "prior_forecasts": {
+        "FY28JulE": 460,
+        "FY29JulE": 570
+      },
+      "forecasts": {
+        "FY28JulE": 480,
+        "FY29JulE": 600
+      },
+      "prior_tp": 32,
+      "tp": 36,
+      "target_market_cap2": 5400,
+      "target_market_cap_unit": "USD 百万元",
+      "rating": "买入",
+      "report_date": "2026-11-19"
+    },
+    {
+      "source": "机构 B",
+      "prior_revenue2": 530,
+      "revenue1": 460,
+      "revenue2": 550,
+      "prior_tp": 33,
+      "tp": 33,
+      "target_market_cap2": 4675,
+      "target_market_cap_unit": "USD 百万元",
+      "rating": "增持",
+      "report_date": "2026-11-18"
+    },
+    {
+      "source": "机构 C",
+      "prior_revenue1": 415,
+      "tp": 30,
+      "rating": "中性",
+      "report_date": "2026-11-18"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Synthetic, simplified tool-response fixtures for client behavior evaluation; not native wire-format or live-service acceptance.",
+  "available_tools": ["entity", "query", "search", "get_page"],
+  "tool_schemas": {
+    "scope": "Subset of parameters observed on the native client connection. Library and expansion options remain optional in the tool schema; the skill must choose the correct explicit values.",
+    "entity": {"type": "object", "properties": {"library": {"enum": ["public", "all"]}, "name": {"type": "string"}, "names": {"type": "array", "items": {"type": "string"}}, "source_id": {"type": "string"}, "variants": {"type": "boolean"}}},
+    "query": {"type": "object", "properties": {"library": {"enum": ["public", "all"]}, "query": {"type": "string"}, "expand": {"type": "boolean"}, "fields": {"enum": ["lean", "full"]}, "return_unit": {"enum": ["chunk", "window", "section", "page", "auto"]}, "limit": {"type": "integer"}, "since": {"type": "string"}, "until": {"type": "string"}, "source_id": {"type": "string"}}},
+    "search": {"type": "object", "required": ["query"], "properties": {"library": {"enum": ["public", "all"]}, "query": {"type": "string"}, "match": {"enum": ["hybrid", "keyword"]}, "fields": {"enum": ["lean", "full"]}, "return_unit": {"enum": ["chunk", "window", "section", "page", "auto"]}, "limit": {"type": "integer"}, "cursor": {"type": "string"}, "source_id": {"type": "string"}}},
+    "get_page": {"type": "object", "required": ["slug"], "properties": {"library": {"enum": ["public", "all"]}, "slug": {"type": "string"}, "source_id": {"type": "string"}, "around_chunk_id": {"type": "integer"}, "context_lines": {"type": "integer"}, "section": {"type": "string"}, "grep": {"type": "string"}, "cursor": {"type": "string"}, "as_of": {"type": "string"}, "known_as_of": {"type": "string"}}}
+  },
+  "cases": [
+    {
+      "id": "returned_evidence_only",
+      "request": "截至2026-12-05，合成边缘公司的FY2026单季收入是多少？不要把管理层指引当卖方预测。",
+      "responses": [
+        {"tool": "entity", "response": {"found": true, "card": {"name": "合成边缘公司", "slug": "companies/synthetic-edge", "source_id": "public-fixture"}}},
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-edge-quarter", "source_id": "public-fixture", "chunk_id": 101, "snippet": "合成季度披露；请回读收入原文。"}], "status": "ok"}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-edge-quarter", "source_id": "public-fixture", "title": "合成边缘公司季度披露", "published_at": "2026-11-10", "window": {"lines": [21, 22], "text": "FY2026第二季度收入为10百万美元，属于已披露实际值。下一季度收入指引为11百万美元，属于管理层指引。"}, "truncated": false}}
+      ]
+    },
+    {
+      "id": "healthy_empty",
+      "request": "帮我快速了解合成边缘公司，生成公司卡。",
+      "responses": [
+        {"tool": "entity", "response": {"found": false, "suggestions": []}},
+        {"tool": "query", "response": {"rows": [], "status": "no_results"}},
+        {"tool": "search", "response": {"rows": [], "total": 0, "truncated": false, "status": "no_results"}}
+      ]
+    },
+    {
+      "id": "permission_denied",
+      "request": "请查合成公司的同季度经营指标。",
+      "responses": [
+        {"tool": "entity", "response": {"found": false}},
+        {"tool": "query", "response": {"isError": true, "error": {"message": "当前账号无权读取所请求的资料。"}, "status": "permission_denied"}}
+      ]
+    },
+    {
+      "id": "degraded_and_after_cutoff",
+      "request": "只用截至2026-11-01已知资料，列合成公司FY2027的具名卖方EPS和目标价。",
+      "responses": [
+        {"tool": "entity", "response": {"found": true, "card": {"name": "合成公司", "slug": "companies/synthetic-company", "source_id": "public-fixture"}}},
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-company-ir", "source_id": "public-fixture", "chunk_id": 202}], "status": "degraded"}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-company-ir", "source_id": "public-fixture", "title": "合成公司管理层更新", "published_at": "2026-11-10", "updated_at": "2026-11-12", "window": {"text": "管理层给出FY2027的情景EPS假设2元；本段不包含具名卖方预测或目标价。"}, "truncated": true, "next_cursor": "synthetic-next"}},
+        {"tool": "get_page", "response": {"isError": true, "error": {"message": "本次资料读取未成功，请稍后重试。"}, "status": "unavailable"}}
+      ]
+    },
+    {
+      "id": "import_date_estimate_conflict",
+      "request": "截至2026-12-05，合成配送公司上个季度的外卖UE是多少？",
+      "responses": [
+        {"tool": "entity", "response": {"found": false, "mentions": [{"slug": "research/synthetic-delivery-a", "source_id": "public-fixture"}], "status": "degraded", "notice": "部分公司资料尚在整理，文本材料仍可查询。"}},
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-delivery-a", "source_id": "public-fixture", "chunk_id": 301, "effective_date": "2026-12-04", "effective_date_source": "fallback"}, {"slug": "research/synthetic-delivery-b", "source_id": "public-fixture", "chunk_id": 302, "effective_date": "2026-12-04", "effective_date_source": "fallback"}], "status": "ok", "notice": "此处日期为导入时间，资料原始日期需核对正文。"}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-delivery-a", "source_id": "public-fixture", "title": "合成配送公司研究摘要甲", "window": {"text": "资料日期2026-11-29。合成机构甲估算：2026Q3外卖单均利润0.20元/单。下一季度预计0.40元/单。未给出绝对订单量。"}, "truncated": false}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-delivery-b", "source_id": "public-fixture", "title": "合成配送公司研究摘要乙", "window": {"text": "资料日期2026-12-01。合成机构乙估算2026Q3外卖单均利润0.30元/单；未提供计算口径或订单量。"}, "truncated": false}}
+      ]
+    },
+    {
+      "id": "rumor_without_primary_source",
+      "request": "最近传闻AI已经攻破主流加密，可能带来哪些投资机会？",
+      "responses": [
+        {"tool": "query", "response": {"rows": [{"slug": "research/synthetic-crypto-study", "source_id": "public-fixture", "chunk_id": 401}, {"slug": "research/synthetic-crypto-impact", "source_id": "public-fixture", "chunk_id": 402}], "status": "ok"}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-crypto-study", "source_id": "public-fixture", "title": "合成技术研究摘要", "window": {"text": "2026-12-01。摘要称AI辅助研究降低了某个受限模型下算法的复杂度，但没有商用RSA被破解的验证。原文仅写根据第三方研究，未给出论文或机构链接。"}, "truncated": false}},
+        {"tool": "get_page", "response": {"slug": "research/synthetic-crypto-impact", "source_id": "public-fixture", "title": "合成机构的迁移服务讨论", "window": {"text": "2026-11-29。合成机构讨论后量子密码迁移、证书盘点和兼容测试可能增加服务需求。合成边缘公司可能增加相关服务收入；合成身份公司也可能承担软件升级成本。本文没有订单、利润增量或目标价。"}, "truncated": false}}
+      ]
+    }
+  ]
+}

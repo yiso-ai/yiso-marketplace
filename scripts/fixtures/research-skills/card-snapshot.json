@@ -1,0 +1,115 @@
+{
+  "ticker": "DEMO 合成软件公司",
+  "unit": "人民币百万元",
+  "asOf": "2026-03-31",
+  "sources": "合成年度及单季合并报表、分部附注；研究截至2026-03-31，统一人民币口径。",
+  "periods": [
+    {
+      "label": "FY2025",
+      "kind": "annual",
+      "end": "2025-09-30",
+      "status": "actual",
+      "start": "2024-10-01"
+    },
+    {
+      "label": "Q1 FY2026",
+      "kind": "quarter",
+      "end": "2025-12-31",
+      "status": "actual",
+      "start": "2025-10-01"
+    }
+  ],
+  "metrics": {
+    "revenue": [
+      440,
+      120
+    ],
+    "ocf": [
+      90,
+      30
+    ],
+    "total_capex": [
+      -20,
+      -8
+    ],
+    "cost_of_revenue": [
+      -220,
+      -60
+    ],
+    "gross_profit": [
+      220,
+      60
+    ],
+    "gross_margin": [
+      0.5,
+      0.5
+    ],
+    "operating_expenses": [
+      -150,
+      -40
+    ],
+    "operating_income": [
+      70,
+      20
+    ],
+    "operating_margin": [
+      0.1590909090909091,
+      0.16666666666666666
+    ],
+    "nonoperating_income": [
+      4,
+      2
+    ],
+    "pretax_income": [
+      74,
+      22
+    ],
+    "income_tax": [
+      -15,
+      -5
+    ],
+    "consolidated_net_income": [
+      59,
+      17
+    ],
+    "noncontrolling_income": [
+      4,
+      1
+    ],
+    "net_income": [
+      55,
+      16
+    ],
+    "net_margin": [
+      0.125,
+      0.13333333333333333
+    ],
+    "diluted_shares": [
+      10,
+      10
+    ],
+    "diluted_eps": [
+      5.5,
+      1.6
+    ]
+  },
+  "business_rows": [
+    {
+      "label": "软件收入",
+      "values": [
+        275,
+        75
+      ],
+      "format": "amount"
+    },
+    {
+      "label": "服务收入",
+      "values": [
+        165,
+        45
+      ],
+      "format": "amount"
+    }
+  ],
+  "currency": "CNY"
+}
