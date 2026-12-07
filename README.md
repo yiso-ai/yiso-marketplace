@@ -19,7 +19,7 @@ python3 scripts/sync-quickstart.py
 python3 scripts/sync-quickstart.py --check
 ```
 
-同一份 Yiso 公共库示例会同步到 Codex 插件详情页、Claude Code / Cursor 的 `yiso-quickstart` Skill 和安装页，不改变本地 Library 归档流程。现有示例是占位，正式替换前先用新注册、只读公共库的账号核实答案和出处。打开快速开始只展示问题，不会自动查询。
+同一份 Yiso 公共库示例会同步到 Codex 插件详情页、Claude Code / Cursor 的 `yiso-quickstart` Skill 和安装页，不改变本地 Library 归档流程。0.3.0 已更新为真实场景推荐。已验证干净安装、推荐词同步与离线图卡渲染；新账号读取公共库正文及真实 Cloudflare 图卡仍待验收。打开快速开始只展示问题，不会自动查询。
 
 ## 这个仓库包含什么
 
