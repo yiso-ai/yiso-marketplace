@@ -1,7 +1,7 @@
 {
   "name": "yisolib",
   "description": "读取本地投研资料，拆分研究事项，保留出处与证据，并归档到 Library。",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "author": {
     "name": "Yiso"
   },
@@ -12,9 +12,9 @@
     "shortDescription": "整理本地投研资料，查询 Yiso 公共库",
     "longDescription": "整理和归档你指定的本地投研资料。连接 Yiso MCP 后，还可以查找公开研究、核对出处和对比观点。",
     "defaultPrompt": [
-      "帮我看看 Yiso 公共库里有哪些公开投研资料，按主题列出几篇，并附上出处。",
-      "从 Yiso 公共库找一家有研究资料的公司，梳理主营业务和主要风险，每条结论附上出处。",
-      "在 Yiso 公共库找两篇关于同一主题的资料，说说它们的观点哪里一致、哪里不同，并分别附上出处。"
+      "美团上个季度的 UE",
+      "最近传闻的 AI 密码学突破，可能带来哪些投资机会",
+      "帮我快速了解 Cloudflare 这家公司"
     ],
     "developerName": "Yiso",
     "category": "Productivity"
